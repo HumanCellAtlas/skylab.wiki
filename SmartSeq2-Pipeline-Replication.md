@@ -1,3 +1,3 @@
-# SmartSeq2 scRNA-seq pipeline(Draft)
-# Replication Approach
-# Replication Results
+## SmartSeq2 scRNA-seq pipeline(Draft)
+## Replication Approach
+## Replication Results
