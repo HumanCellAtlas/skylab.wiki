@@ -15,8 +15,9 @@ Welcome to HCA Skylab scRNA-Seq pipeline page. Using this page will navigate you
    * [Alignment](#alignment)
    * [Quantification](#quantification)
    * [Post Alignment QC](#post-alignment-qc)
-* [Pipeline Replication](#pipeline-replication)   
-* [Replication Results](#replication-results)
+* [Pipeline Replication](#pipeline-replication)  
+   * [Replication Approach](#replication-approach) 
+   * [Replication Results](#replication-results)
 
 SmartSeq2 scRNASeq pipeline workflow
 ====
@@ -52,7 +53,7 @@ Post Alignment QC
 
 Pipeline Replication
 ====
-
+To repl
 
 
 Replication Results
