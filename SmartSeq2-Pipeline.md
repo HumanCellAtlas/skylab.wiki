@@ -1,0 +1,56 @@
+## SmartSeq2 scRNA-seq Pipeline
+Welcome to HCA Skylab scRNA-Seq pipeline page. Using this page will navigate you through our first draft of full-transcriptome-length scRNA-Seq pipeline.  
+
+
+### Table of Contents
+-----------------
+* [SmartSeq2 scRNASeq pipeline workflow](#SS2_scRNASeq_pipeline)
+   * [scRNASeq Data](#scrnaseq-data)
+   * [Genome Reference](#genome-reference)
+   * [Annotation](#annotation)
+   * [Alignment](#alignment)
+   * [Quantification](#quantification)
+   * [Post Alignment QC](#post-alignment-qc)
+* [Pipeline Replication](#pipeline_replication)   
+* [Replication Results](#replication_results)
+
+SmartSeq2 scRNASeq pipeline workflow
+====
+[[images/SS2_pipeline.png]]
+
+scRNASeq Data
+-------------
+
+This dataset was published in this paper ["Single-cell RNA-seq highlights intratumoral heterogeneity in primary glioblastoma" ](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4123637/). A subset of the full dataset were downloaded from [GSE57872](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE57872).
+
+Genome Reference
+----------------
+
+Obtain a reference genome from Ensembl, UCSC or NCBI. We use the human genome reference hg19 downloaded from [UCSC](http://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/) in our draft workflow. Further more, we only use a single chromosome (chr21) for our demo workflow. 
+
+Annotation
+----------
+Genome annotation is obtained from [Gencode](http://www.gencodegenes.org/releases/). We downloaded [v19](http://www.gencodegenes.org/releases/19.html) gtf file. 
+We also download [refFlat](http://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/refFlat.txt.gz) file from UCSC.
+
+Alignment
+---------
+Perform the alignment with STAR to align fastq reads to genome and transcriptome. Reference indexes are built for STAR and RSEM pre-alignment.  For downstream quantification purpose, besides genome aligned bam file, we also output transcriptome aligned bam file from STAR alignment run. 
+
+Quantification
+--------------
+[RSEM](https://deweylab.github.io/RSEM/) perform expected counts quantification on gene/isoform features from transcriptome aligned bam file. [FeatureCounts](http://bioinf.wehi.edu.au/featureCounts/) perform raw counts quantification on gene/exon/trancript features from genome aligned bam file by only using uniquely mapped reads. 
+
+Post Alignment QC
+-----------------
+[Picard](https://broadinstitute.github.io/picard/command-line-overview.html) collects two post-alignment QC metrics. [AlignmentSummaryMetrics](https://broadinstitute.github.io/picard/picard-metric-definitions.html#AlignmentSummaryMetrics) is collected by 
+ `CollectAlignmentSummaryMetrics` module. [RnaSeqMetrics](https://broadinstitute.github.io/picard/picard-metric-definitions.html#RnaSeqMetrics) is collected by `CollectRnaSeqMetrics` module. 
+
+
+Pipeline Replication
+====
+
+
+
+Replication Results
+====
