@@ -25,6 +25,7 @@ This pipeline is designated to process scRNA-Seq data in google cloud computing 
 Pipeline Workflow
 -----------------
 This pipeline is written in [Cromwell/WDL](https://github.com/broadinstitute/cromwell). 
+
 SmartSeq2 scRNASeq pipeline workflow
 ====
 [[images/SS2_pipeline.png]]
