@@ -14,7 +14,7 @@ _List dockers with location. Use versioned dockers and specify version_
 - eg: STAR v2_5_3a docker: `humancellatlas/star_dev:v1`
 
 ## Genome Reference
-_Write down what is needed in the reference bundle for this pipeline, and a link to the WDL that reliably recreates it._
+_Write down what is needed in the reference bundle for this pipeline, and a link to the WDL that reliably recreates it. Including which versions are used._
 
 _List out inputs below_
 - refFlat
