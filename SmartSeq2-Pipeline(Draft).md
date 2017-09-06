@@ -53,8 +53,13 @@ Post Alignment QC
 
 Pipeline Replication
 ====
-To repl
+To replicate pipeline results between running environments. For example, our draft pipeline is up running with cromwell/WDL in cloud environment and we replicate results in local computing cluster, such as SGE.
+
+[[images/]]
+Replication Approach
+--------------------
+
 
 
 Replication Results
-====
+-------------------
