@@ -16,12 +16,11 @@ Welcome to HCA Skylab scRNA-Seq pipeline page. Using this page will navigate you
    * [Quantification](#quantification)
    * [Post Alignment QC](#post-alignment-qc)
 * [Pipeline Replication](#pipeline-replication)  
-   * [Replication Approach](#replication-approach) 
    * [Replication Results](#replication-results)
 
 SmartSeq2 scRNASeq pipeline workflow
 ====
-[[images/SS2_pipeline.png]]
+[[images/SS2_pipeline.png|Size=200px]]
 
 scRNASeq Data
 -------------
@@ -53,13 +52,8 @@ Post Alignment QC
 
 Pipeline Replication
 ====
-To replicate pipeline results between running environments. For example, our draft pipeline is up running with cromwell/WDL in cloud environment and we replicate results in local computing cluster, such as SGE.
-
-
-Replication Approach
---------------------
-
-
+To replicate pipeline results between running environments. Our pipeline is up running in cloud-based computing environment and we try to replicate output of the same pipeline but execute the pipeline in local SGE computing environment. Given the same input fastq files and reference builds, pipeline are executed in both google cloud and local SGE. Then we compare the feature's quantification results, such as RSEM expected counts results.
 
 Replication Results
 -------------------
+We calculated the correlation between results from two pipeline executions. 
