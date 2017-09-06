@@ -4,19 +4,20 @@ Welcome to HCA Skylab scRNA-Seq pipeline page. Using this page will navigate you
 
 ### Table of Contents
 -----------------
-* [SmartSeq2 scRNASeq pipeline workflow(Draft)](#SS2_scRNASeq_pipeline)
-   * [RNA-Seq Data(fastq)](#rnaseq_fastq)
+* [SmartSeq2 scRNASeq pipeline workflow](#SS2_scRNASeq_pipeline)
+   * [RNA-Seq Data](#rnaseq_fastq)
    * [Reference Bundle](#reference_bundle)
    * [Alignment](#alignment)
    * [Quantification](#quantification)
 * [Pipeline Replication](#pipeline_replication)   
 * [Replication Results](#replication_results)
 
-SmartSeq2 scRNASeq pipeline workflow(Draft)
+SmartSeq2 scRNASeq pipeline workflow
 ====
 [[images/SS2_pipeline.png]]
-RNA-Seq Data(fastq)
--------------------
+
+RNA-Seq Data
+------------
 
 This dataset was published in this paper ["Single-cell RNA-seq highlights intratumoral heterogeneity in primary glioblastoma" ](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4123637/). A subset of the full dataset were downloaded from [GSE57872](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE57872).
 
