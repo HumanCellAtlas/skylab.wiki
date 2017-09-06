@@ -4,7 +4,7 @@ Welcome to HCA Skylab scRNA-Seq pipeline page. Using this page will navigate you
 
 ### Table of Contents
 -----------------
-* [Environment](#enviroment)
+* [Environment](#environment)
   * [Computing Environment](#computing-enviroment)
   * [Dockers](#dockers)
   
