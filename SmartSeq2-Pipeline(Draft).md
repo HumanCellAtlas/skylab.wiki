@@ -57,6 +57,5 @@ To replicate pipeline results between running environments. Our pipeline is up r
 
 Replication Results
 -------------------
-We calculated the correlation between results from two pipeline executions. 
-[[images/MGH30A01_100_mint_kco_gene_counts_default_a.png]]
-[[images/MGH30A01_100bp_Mint_KCO_delta_hist_a.png]]
+We calculated the correlation between RSEM's expected counts from individual two pipeline executions. We also calculated the difference between these two RSEM's expected counts. 
+[[images/MGH30A01_100_mint_kco_gene_counts_default_a.png]] [[images/MGH30A01_100bp_Mint_KCO_delta_hist_a.png]]
