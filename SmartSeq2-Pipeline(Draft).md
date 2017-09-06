@@ -18,6 +18,10 @@ Welcome to HCA Skylab scRNA-Seq pipeline page. Using this page will navigate you
 * [Pipeline Replication](#pipeline-replication)  
    * [Replication Results](#replication-results)
 
+Environment
+====
+
+
 SmartSeq2 scRNASeq pipeline workflow
 ====
 [[images/SS2_pipeline.png]]
