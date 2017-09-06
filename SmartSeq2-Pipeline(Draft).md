@@ -1,9 +1,13 @@
-## SmartSeq2 scRNA-seq Pipeline
+## SmartSeq2 scRNA-seq Pipeline(Draft)
 Welcome to HCA Skylab scRNA-Seq pipeline page. Using this page will navigate you through our first draft of full-transcriptome-length scRNA-Seq pipeline.  
 
 
 ### Table of Contents
 -----------------
+* [Environment](#enviroment)
+  * [Computing Environment](#computing-enviroment)
+  * [Dockers](#dockers)
+  
 * [SmartSeq2 scRNASeq pipeline workflow](#SS2_scRNASeq_pipeline)
    * [scRNASeq Data](#scrnaseq-data)
    * [Genome Reference](#genome-reference)
@@ -11,8 +15,8 @@ Welcome to HCA Skylab scRNA-Seq pipeline page. Using this page will navigate you
    * [Alignment](#alignment)
    * [Quantification](#quantification)
    * [Post Alignment QC](#post-alignment-qc)
-* [Pipeline Replication](#pipeline_replication)   
-* [Replication Results](#replication_results)
+* [Pipeline Replication](#pipeline-replication)   
+* [Replication Results](#replication-results)
 
 SmartSeq2 scRNASeq pipeline workflow
 ====
@@ -45,7 +49,6 @@ Post Alignment QC
 -----------------
 [Picard](https://broadinstitute.github.io/picard/command-line-overview.html) collects two post-alignment QC metrics. [AlignmentSummaryMetrics](https://broadinstitute.github.io/picard/picard-metric-definitions.html#AlignmentSummaryMetrics) is collected by 
  `CollectAlignmentSummaryMetrics` module. [RnaSeqMetrics](https://broadinstitute.github.io/picard/picard-metric-definitions.html#RnaSeqMetrics) is collected by `CollectRnaSeqMetrics` module. 
-
 
 Pipeline Replication
 ====
