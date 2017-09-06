@@ -20,7 +20,7 @@ Welcome to HCA Skylab scRNA-Seq pipeline page. Using this page will navigate you
 
 SmartSeq2 scRNASeq pipeline workflow
 ====
-[[images/SS2_pipeline.png|Size=200px]]
+[[images/SS2_pipeline.png]]
 
 scRNASeq Data
 -------------
@@ -53,6 +53,7 @@ Post Alignment QC
 Pipeline Replication
 ====
 To replicate pipeline results between running environments. Our pipeline is up running in cloud-based computing environment and we try to replicate output of the same pipeline but execute the pipeline in local SGE computing environment. Given the same input fastq files and reference builds, pipeline are executed in both google cloud and local SGE. Then we compare the feature's quantification results, such as RSEM expected counts results.
+[[images/SS2_replication_a.png]]
 
 Replication Results
 -------------------
