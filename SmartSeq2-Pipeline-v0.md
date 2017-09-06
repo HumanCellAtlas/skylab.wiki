@@ -1,4 +1,4 @@
-## SmartSeq2 scRNA-seq Pipeline(Draft)
+## SmartSeq2 scRNA-seq Pipeline(v0)
 Welcome to HCA Skylab scRNA-Seq pipeline page. Using this page will navigate you through our first draft of full-transcriptome-length scRNA-Seq pipeline.  
 
 
