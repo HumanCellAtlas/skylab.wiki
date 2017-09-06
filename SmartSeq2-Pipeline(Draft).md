@@ -29,6 +29,7 @@ This pipeline is written in [Cromwell/WDL](https://github.com/broadinstitute/cro
 Dockers
 -------
 There are several Dockers have been built for this pipeline.
+
 *[Picard](https://hub.docker.com/r/humancellatlas/picard/)
 *[RSEM](https://hub.docker.com/r/humancellatlas/picard/)
 *[STAR](https://hub.docker.com/r/humancellatlas/star_dev/)
