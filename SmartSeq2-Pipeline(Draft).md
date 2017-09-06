@@ -5,7 +5,7 @@ Welcome to HCA Skylab scRNA-Seq pipeline page. Using this page will navigate you
 ### Table of Contents
 -----------------
 * [Environment](#environment)
-  * [Computing Environment](#computing-enviroment)
+  * [Pipeline workflow](#pipeline-workflow)
   * [Dockers](#dockers)
   
 * [SmartSeq2 scRNASeq pipeline workflow](#SS2_scRNASeq_pipeline)
@@ -20,7 +20,10 @@ Welcome to HCA Skylab scRNA-Seq pipeline page. Using this page will navigate you
 
 Environment
 ====
+This pipeline is designated to process scRNA-Seq data in google cloud computing environment. 
 
+Pipeline Workflow
+-----------------
 
 SmartSeq2 scRNASeq pipeline workflow
 ====
