@@ -20,7 +20,7 @@ Welcome to HCA Skylab scRNA-Seq pipeline page. Using this page will navigate you
 
 Environment
 ====
-This pipeline is designated to process scRNA-Seq data in google cloud computing environment. 
+This pipeline is designed to process scRNA-Seq data in Google cloud computing environment. 
 
 Pipeline Workflow
 -----------------
