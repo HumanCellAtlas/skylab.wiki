@@ -51,7 +51,7 @@ Pipeline Workflow
 
 Cellranger Count & Martian
 ------------------------
-Our v0.1 pipeline aims to run the 10x [cellranger pipeline](https://github.com/10XGenomics/cellranger) in a cloud environment, in order to create a standard pipeline against which we can benchmark. Cellranger is coded using its own workflow language, martian. As such, the individual tasks in the first draft pipeline wdl, [10x/count/count.wdl](https://github.com/HumanCellAtlas/skylab/blob/master/10x/count/count.wdl) are explicitly broken up into `split`, `main`, and `join` stages. For more information, see this [martian README](https://github.com/HumanCellAtlas/skylab/blob/master/10x/martian_README.md). The scientific tasks carried out by the cellranger workflow are as follows:
+Our v0.1 pipeline aims to run the 10x [cellranger pipeline](https://github.com/10XGenomics/cellranger) on the Google Cloud Platform, in order to create a standard pipeline against which we can benchmark. Cellranger is coded using its own workflow language, martian. As such, the individual tasks in the first draft pipeline wdl, [10x/count/count.wdl](https://github.com/HumanCellAtlas/skylab/blob/master/10x/count/count.wdl) are explicitly broken up into `split`, `main`, and `join` stages. For more information, see this [martian README](https://github.com/HumanCellAtlas/skylab/blob/master/10x/martian_README.md). The scientific tasks carried out by the cellranger workflow are as follows:
 
 Workflow Tasks:
 ----------
