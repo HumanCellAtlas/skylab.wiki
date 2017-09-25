@@ -42,6 +42,8 @@ Then we tested this pipeline on a published [scRNA-Seq dataset](https://www.ncbi
 | FeatureCountsMultiCounts | FeatureCount | n1-standard-2 |144.483 | 14.200 | 0.1672 | 0.0164 |
 | CollectMetricsbySample | python | n1-standard-1 |144.466 | 7.535 | 0.167 | 0.0087 |
 
+**Notice** The `Total Hours` and `Total Cost` truely reflect the total amount of running one task in Goolge computing, which not only includes the actually programming runs but also includes the copying/localizing files into/from google cloud VM. 
+
 Association with scRNASeq Quality
 ---------------------------------
 
