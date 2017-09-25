@@ -57,3 +57,7 @@ And **RSEM**
 And **FeatureCounts**
 [[images/costs/total_hours_cost_pct_usable_bases_FeatureCountsUniqueMapping_facet_plot.png]]
 [[images/costs/total_hours_cost_reads_FeatureCountsUniqueMapping_facet_plot.png]]
+
+The **Star** and **RSEM** will run longer with larger input sequencing data. **RSEM** and **FeatureCounts** are both quantification methods but **FeaetureCounts** is less impacted by input data size.  `PCT_USABLE_BASES` has less impact on timing and cost compared to `TOTAL_READS`.
+
+
