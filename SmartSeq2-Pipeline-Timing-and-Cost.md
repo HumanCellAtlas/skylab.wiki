@@ -9,16 +9,16 @@
 
 Google Cloud Computing Pricing
 ======
-It could be very complicated to estimate the cost of cloud computing. For google cloud, the billing is on the reserved resource, such as number of cores, size of harddrive and RAM. You will be charged by a hourly rate over the time you use the reserved resource. For google cloud, the pricing also varies between machine type. For example, the hourly rate of using a high specs  machine (more nodes and high RAM) is higher than low specs ones. The [pricing page](https://cloud.google.com/compute/pricing#machinetype) lists details. 
+It could be very complicated to estimate the cost of cloud computing. For google cloud, the billing is on the reserved resource, such as number of cores, size of harddrive and RAM. You will be charged by a hourly rate over the time you use the reserved resource. The pricing also varies between machine type. For example, the hourly rate of using a high specs  machine (more nodes and high RAM) is higher than low specs ones. The [pricing page](https://cloud.google.com/compute/pricing#machinetype) lists details. 
 
 scRNASeq Pipeline Timing and Cost
 =====
 
-The cost of processing RNA-Seq on cloud computing depends one several factors. One is running time. Second how much resource has been reserved during data processing. Third is machine type. Itcould be tricky to estiamte the cost. For example, to run one RSEM job, we can either request min resouce, such as 1-node with 4Gb RAM machine  or we can requst a 4-nodes and 15Gb machine. The hourly rate from the first type is cheaper than the second one but takes longer time to finish job. 
+The cost of processing RNA-Seq on cloud computing depends one several factors. One is running time. Second how much resource has been reserved during data processing. Third is machine type. Itcould be tricky to estiamte the cost. For example, to run one RSEM job, we can either request min resouce, such as 1-core with 4Gb RAM machine  or we can request a 4-core and 15Gb machine. The hourly rate of the first type machine is cheaper than the second one but it takes longer time to finish job. 
 
 Pipeline Runtime
 -----------------
-In this task, we intended to estimate the cost of processing scRNA-Seq data on google cloud. The testing pipeline include the following modules/steps:
+In this task, we estimated the cost of processing scRNA-Seq data by using google cloud. The testing pipeline included the following modules/steps:
   - STAR alignment [request 8-core and 40Gb RAM]
   - RSEM to estimate gene counts [request 4-core and 4Gb RAM]
   - FeatureCount to calculate gene/exon/transcript counts [request 1-core and 4Gb RAM]
@@ -28,7 +28,7 @@ In this task, we intended to estimate the cost of processing scRNA-Seq data on g
 Timing and Cost
 -------------
   
-Then we tested this pipeline on a published [scRNA-Seq dataset](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE57872), which include 864 single cells full length RNA-Seq data. And we summary the `total hours(in hour)` and `total cost(in dollar)` in the following table. 
+Then we tested this pipeline on a published [scRNA-Seq dataset](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE57872), which includes 864 single cells full length RNA-Seq data. And we summaried the `total hours(in hour)` and `total cost(in dollar)` in the following table. 
 
 | StepName | Program/software | Machine Type  |Total Hours | Total Cost |
 |----------|:-------------:|--------------:|-----------:|-----------:|
