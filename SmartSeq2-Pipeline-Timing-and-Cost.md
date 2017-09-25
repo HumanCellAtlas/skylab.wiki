@@ -34,7 +34,7 @@ Then we tested this pipeline on a published [scRNA-Seq dataset](https://www.ncbi
 |----------|:-------------:|--------------:|-----------:|-----------:|
 | Star     | Star   | n1-highmem-8 |292.133     | 140.115    |
 | RSEM     | RSEM   | n1-standard-4 |151.983     | 29.376     |
-| CollectAlignemntMetrics | Picard | n1-standard-2  |144.216| 13.858 |
+| CollectAlignmentMetrics | Picard | n1-standard-2  |144.216| 13.858 |
 | CollectRnaMetrics | Picard | n1-standard-2 |144.555 | 13.890 | 
 | CollectInsertSizeMetrics | Picard | n1-standard-2 |144.116 | 13.849 |
 | CollectDuplicationMetrics | Picard | n1-standard-2 |144.433 | 13.958 |
