@@ -30,17 +30,17 @@ Timing and Cost
   
 Then we tested this pipeline on a published [scRNA-Seq dataset](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE57872), which includes 864 single cells full length RNA-Seq data. And we summaried the `total hours(in hour)` and `total cost(in dollar)` in the following table. 
 
-| StepName | Program/software | Machine Type  |Total Hours | Total Cost |
-|----------|:-------------:|--------------:|-----------:|-----------:|
-| Star     | Star   | n1-highmem-8 |292.133     | 140.115    |
-| RSEM     | RSEM   | n1-standard-4 |151.983     | 29.376     |
-| CollectAlignemntMetrics | Picard | n1-standard-2  |144.216| 13.858 |
-| CollectRnaMetrics | Picard | n1-standard-2 |144.555 | 13.890 | 
-| CollectInsertSizeMetrics | Picard | n1-standard-2 |144.116 | 13.849 |
-| CollectDuplicationMetrics | Picard | n1-standard-2 |144.433 | 13.958 |
-| FeatureCountsUniqueCounts | FeatureCount | n1-standard-2 |144.266 | 14.179 |
-| FeatureCountsMultiCounts | FeatureCount | n1-standard-2 |144.483 | 14.200 | 
-| CollectMetricsbySample | python | n1-standard-1 |144.466 | 7.535 |
+| StepName | Program/software | Machine Type  |Total Hours | Total Cost | AVG Hours | AVG Cost |
+|----------|:-------------:|--------------:|-----------:|-----------:|-----------:|------------:|
+| Star     | Star   | n1-highmem-8 |292.133     | 140.115    | 0.338 | 0.1621 |
+| RSEM     | RSEM   | n1-standard-4 |151.983     | 29.376     | 0.1759 | 0.034 |
+| CollectAlignemntMetrics | Picard | n1-standard-2  |144.216| 13.858 | 0.166 | 0.016 | 
+| CollectRnaMetrics | Picard | n1-standard-2 |144.555 | 13.890 | 0.167 | 0.0160 |
+| CollectInsertSizeMetrics | Picard | n1-standard-2 |144.116 | 13.849 | 0.1668 | 0.016 |
+| CollectDuplicationMetrics | Picard | n1-standard-2 |144.433 | 13.958 | 0.167 | 0.0161 
+| FeatureCountsUniqueCounts | FeatureCount | n1-standard-2 |144.266 | 14.179 | 0.1669 | 0.0164 |
+| FeatureCountsMultiCounts | FeatureCount | n1-standard-2 |144.483 | 14.200 | 0.1672 | 0.0164 |
+| CollectMetricsbySample | python | n1-standard-1 |144.466 | 7.535 | 0.167 | 0.0087 |
 
 Association with scRNASeq Quality
 ---------------------------------
