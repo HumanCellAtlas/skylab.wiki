@@ -53,3 +53,7 @@ For example,we examed  **Star** timing and cost with `TOTAL READS` and `PCT_USAB
 And **RSEM**
 [[images/costs/total_hours_cost_reads_RsemExpression_facet_plot.png]]
 [[images/costs/total_hours_cost_pct_usable_bases_RsemExpression_facet_plot.png]]
+
+And **FeatureCounts**
+[[images/costs/total_hours_cost_pct_usable_bases_FeatureCountsUniqueMapping_facet_plot.png]]
+[[images/costs/total_hours_cost_reads_FeatureCountsUniqueMapping_facet_plot.png]]
