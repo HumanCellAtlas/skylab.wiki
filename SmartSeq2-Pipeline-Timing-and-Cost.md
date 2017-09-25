@@ -14,7 +14,7 @@ It could be very complicated to estimate the cost of cloud computing. For google
 scRNASeq Pipeline Timing and Cost
 =====
 
-The cost of processing RNA-Seq on cloud computing depends one several factors. One is running time. Second how much resource has been reserved during data processing. Third is machine type. Itcould be tricky to estiamte the cost. For example, to run one RSEM job, we can either request min resouce, such as 1-core with 4Gb RAM machine  or we can request a 4-core and 15Gb machine. The hourly rate of the first type machine is cheaper than the second one but it takes longer time to finish job. 
+The cost of processing RNA-Seq on cloud computing depends on several factors. One is running time. Second, are the amount of resources reserved during data processing. Third is machine type. It could be tricky to estimate the cost. For example, to run one RSEM job, we can either request min. resource, such as 1-core with 4Gb RAM machine,  or we can request a 4-core and 15Gb machine. The hourly rate of the first type machine is cheaper than the second one, but it takes longer time to finish job. 
 
 Pipeline Runtime
 -----------------
