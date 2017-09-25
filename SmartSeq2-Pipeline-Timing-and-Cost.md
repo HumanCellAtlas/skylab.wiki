@@ -38,7 +38,7 @@ Then we tested this pipeline on a published [scRNA-Seq dataset](https://www.ncbi
 | CollectRnaMetrics | Picard | n1-standard-2 |144.555 | 13.890 | 0.167 | 0.0160 |
 | CollectInsertSizeMetrics | Picard | n1-standard-2 |144.116 | 13.849 | 0.1668 | 0.016 |
 | CollectDuplicationMetrics | Picard | n1-standard-2 |144.433 | 13.958 | 0.167 | 0.0161 
-| FeatureCountsUniqueCounts | FeatureCount | n1-standard-2 |144.266 | 14.179 | 0.1669 | 0.0164 |
+| FeatureCountsUniqueCounts | FeatureCount | n1-standard-2 |144.266 | 14.179 | 0.167 | 0.0164 |
 | FeatureCountsMultiCounts | FeatureCount | n1-standard-2 |144.483 | 14.200 | 0.1672 | 0.0164 |
 | CollectMetricsbySample | python | n1-standard-1 |144.466 | 7.535 | 0.167 | 0.0087 |
 
