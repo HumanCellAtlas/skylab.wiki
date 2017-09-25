@@ -31,9 +31,9 @@ Timing and Cost
 Then we tested this pipeline on a published [scRNA-Seq dataset](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE57872), which include 864 single cells full length RNA-Seq data. And we summary the `total hours(in hour)` and `total cost(in dollar)` in the following table. 
 
 | StepName | Program/software | Machine Type  |Total Hours | Total Cost |
-|----------|:----------------:|--------------:|-----------:|-----------:|
-| Star     | Star             | n1-highmem-8 |292.133     | 140.115    |
-| RSEM     | RSEM             | n1-standard-4 |151.983     | 29.376     |
+|----------|:-------------:|--------------:|-----------:|-----------:|
+| Star     | Star   | n1-highmem-8 |292.133     | 140.115    |
+| RSEM     | RSEM   | n1-standard-4 |151.983     | 29.376     |
 | CollectAlignemntMetrics | Picard | n1-standard-2  |144.216| 13.858 |
 | CollectRnaMetrics | Picard | n1-standard-2 |144.555 | 13.890 | 
 | CollectInsertSizeMetrics | Picard | n1-standard-2 |144.116 | 13.849 |
