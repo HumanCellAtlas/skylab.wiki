@@ -46,5 +46,10 @@ Association with scRNASeq Quality
 ---------------------------------
 
 We also examed the impact fo scRNA-Seq data quality on `total hours` and `total cost`. The two QC measurements we examed are `TOTAL READS` and `PCT_USABLE_BASES`. In general, the first measure would tell us the size of data and second measurement would tell us the efficience of RNA-Seq experiement. 
-
+For example,we examed  **Star** timing and cost with `TOTAL READS` and `PCT_USABLE_BASES` 
 [[images/costs/total_hours_cost_reads_Star_facet_plot.png]]
+[[images/costs/total_hours_cost_pct_usable_bases_Star_facet_plot.png]]
+
+And **RSEM**
+[[images/costs/total_hours_cost_reads_RsemExpression_facet_plot.png]]
+[[images/costs/total_hours_cost_pct_usable_bases_RsemExpression_facet_plot.png]]
