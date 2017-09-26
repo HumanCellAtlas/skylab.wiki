@@ -10,8 +10,8 @@ Sequencing QC metrics and its visualization can not only provide overall view of
     * [Duplciation Metrics](#duplication-metrics)
  
 * [Example dataset](#example-dataset)
-  * [sample details](#sample=-details)
-  * [QC metrics and visualization](#qc-metric-and-visualization)
+  * [Sample Details](#sample=-details)
+  * [QC Metrics and Visualization](#qc-metric-and-visualization)
 
 
 scRNASeq QC Metrics
@@ -46,9 +46,49 @@ These metrics provid level of duplication(post alignment). This is cordinates ba
 Example dataset
 ===============
 
+Sample Details
+--------------
+
 In this task, we applied a [scRNA-Seq pipeline](https://github.com/HumanCellAtlas/skylab/wiki/SmartSeq2-Pipeline-(v0.1)) on a published dataset [GSE47872](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE57872). We selected single cell samples include primary Glioblastoma and Gliomasphere Cell Line cells. The sample counts are listed below:
 
 |             |  25bp | 100bp |
 |------------:|------:|------:|
 | Glioblastoma | 581 | 96 |
 |Gliomasphere Cell Line | 195 | 0|          
+
+
+QC Metrics and Visualization
+----------------------------
+
+We collected all matrics together and generated one [table](datafile/all_samples_metrics.csv "data csv"). We visualized several important metrics shown as below. 
+First we examed metrics between two different celltype 
+
+`TOTAL_READS` metrics' density plot shown in figure. there are fairely even number of reads generated among two celltypes.  
+[[images/metrics/picard_TOTAL_READS_hist_density.png]]
+
+`PCT_PF_READS_ALIGNED` density plot. There is no significant difference between celltype but there is unusual peak at lower end, which indicate low alignment rate.
+[[images/metrics/picard_PCT_PF_READS_ALIGNED_hist_density.png]]
+
+`PF_MISMATCH_RATE` density plot. primary cancer cell show an unusual peak at high mismatching rate. 
+[[images/metrics/picard_PF_MISMATCH_RATE_hist_density.png]]
+
+`PCT_USABLE_BASES` density plot.
+[[images/metrics/picard_PCT_USABLE_BASES_hist_density.png]]
+
+`PCT_RIBOSOMAL_BASES`
+[[images/metrics/picard_PCT_RIBOSOMAL_BASES_hist_density.png]]
+
+`MEDIAN_CV_COVERAGE`
+[[images/metrics/picard_MEDIAN_CV_COVERAGE_hist_density.png]]
+
+`MEDIAN_3PRIME_BIAS`
+[[images/metrics/picard_MEDIAN_3PRIME_BIAS_hist_density.png]]
+
+`MEDIAN_INSERT_SIZE`
+[[images/metrics/picard_MEDIAN_INSERT_SIZE_hist_density.png]]
+
+`MEDIAN_ABSOLUTE_DEVIATION`
+[[images/metrics/picard_MEDIAN_ABSOLUTE_DEVIATION_hist_density.png]]
+
+`PERCENT_DUPLICATION`
+[[images/metrics/picard_PERCENT_DUPLICATION_hist_density.png]]
