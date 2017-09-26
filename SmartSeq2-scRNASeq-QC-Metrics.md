@@ -16,30 +16,30 @@ Sequencing QC metrics and its visualization can not only provide overall view of
 
 scRNASeq QC Metrics
 ===================
-Tables of metrics can provide an overiew of alignment statistics,rna sequencing quality and more. 
+Tables of metrics can provide an overview of alignment statistics,rna sequencing quality and more. 
 
 Alignment Metrics
 -----------------
-Alignment metrics can be used to provide overall idea of the quality of alignment for your libraries. One of important metrics is  `PCT_PF_ALIGNED` which indicates the percentage of reads mapped to reference genome. Another important metrics is `PF_MISMATCH_RATE`, wchich can provide overall alignment quality.
+Alignment metrics can be used to provide overall idea of the quality of alignment for your libraries. One of important metrics is  `PCT_PF_ALIGNED` which indicates the percentage of reads mapped to reference genome. Another important metrics is `PF_MISMATCH_RATE`, which can provide overall alignment quality.
 
 [[images/metrics/aln_metrics_pic.png]]
 
 RNA Metrics
 -----------
-RNA metrics provide important summary based on gene annotation. `PCT_USABLEBASES` indicates the percentage of bases mapped to transcriptome(mRNA+UTR regions). This meitrics provide overall view of quality of RNA sequencing. High values in `PCT_INTRONIC_BASES`, `PCT_INERGENIC_BASES` and `PCT_RIBOSOMAL_BASES` indicate low quality or degraded RNA. High in `MEDIAN_3PRIME_BIAS` also indicates high chance of degraded RNA. 
+RNA metrics provide important summary based on gene annotation. `PCT_USABLEBASES` indicates the percentage of bases mapped to transcriptome(mRNA+UTR regions). This metrics provide overall view of quality of RNA sequencing. High values in `PCT_INTRONIC_BASES`, `PCT_INERGENIC_BASES` and `PCT_RIBOSOMAL_BASES` indicate low quality or degraded RNA. High in `MEDIAN_3PRIME_BIAS` also indicates high chance of degraded RNA. 
 
 [[images/metrics/rna_metrics_pic.png]]
 
 Insertion Metrics
 -----------------
-These metrics provide based information on insert sizes for paired-end library. This metrics can be used to ensure that paire-end libraries are constructed as expected. 
+These metrics provide based information on insert sizes for paired-end library. This metrics can be used to ensure that pair-end libraries are constructed as expected. 
 
 [[images/metrics/insert_metrics_pic.png]]
 
 Duplication Metrics
 -------------------
 
-These metrics provid level of duplication(post alignment). This is cordinates based method, not raw fastq data based method. 
+These metrics provide level of duplication(post alignment). This is coordinates based method, not raw fastq data based method. 
  
  [[images/metrics/dedup_metrics_pic.png]]
 
@@ -60,10 +60,10 @@ In this task, we applied a [scRNA-Seq pipeline](https://github.com/HumanCellAtla
 QC Metrics and Visualization
 ----------------------------
 
-We collected all matrics together and generated one [table](datafile/all_samples_metrics.csv "data csv"). We visualized several important metrics shown as below. 
-First we examed metrics between two different celltype 
+We collected all metrics together and generated one [table](datafile/all_samples_metrics.csv "data csv"). We visualized several important metrics shown as below. 
+First we examined metrics between two different celltype 
 
-`TOTAL_READS` metrics' density plot shown in figure. there are fairely even number of reads generated among two celltypes.  
+`TOTAL_READS` metrics' density plot shown in figure. there are evenly number of reads generated among two celltypes.  
 [[images/metrics/picard_TOTAL_READS_hist_density.png]]
 
 `PCT_PF_READS_ALIGNED` density plot. There is no significant difference between celltype but there is unusual peak at lower end, which indicate low alignment rate.
@@ -78,10 +78,10 @@ First we examed metrics between two different celltype
 `PCT_RIBOSOMAL_BASES`
 [[images/metrics/picard_PCT_RIBOSOMAL_BASES_hist_density.png]]
 
-`MEDIAN_CV_COVERAGE` density plot. The median coefficient of variation (CV) or stdev/mean for coverage values of the 1000 most highly expressed transcripts. lower values is ideal
+`MEDIAN_CV_COVERAGE` density plot. The median coefficient of variation (CV) or stdev/mean for coverage values of the 1000 most highly expressed transcripts. Low values is ideal
 [[images/metrics/picard_MEDIAN_CV_COVERAGE_hist_density.png]]
 
-`MEDIAN_3PRIME_BIAS` and `MEDIAN_5PRIME_BIAS`. Majority samples have low 5' and 3' end bia but there is a long tail extend to high bias region which indicate there are degradation in some of samples.
+`MEDIAN_3PRIME_BIAS` and `MEDIAN_5PRIME_BIAS`. Majority samples have low 5' and 3' end bias but there is a long tail extend to high bias region which indicate there are degradation in some of samples.
 [[images/metrics/picard_MEDIAN_3PRIME_BIAS_hist_density.png]]
 
 [[images/metrics/picard_MEDIAN_5PRIME_BIAS_hist_density.png]]
