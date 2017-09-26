@@ -1,13 +1,4 @@
 
-In this task, we applied a [scRNA-Seq pipeline](https://github.com/HumanCellAtlas/skylab/wiki/SmartSeq2-Pipeline-(v0.1)) on a published dataset [GSE47872](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE57872). We selected single cell samples include primary Glioblastoma and Gliomasphere Cell Line cells. The sample counts are listed below:
- 
-
-|             |  24bp | 100bp |
-|------------:|------:|------:|
-| Glioblastoma | 581 | 96 |
-|Gliomasphere Cell Line | 195 | 0|
-
-
 ## Table of Contents
 --------------------
 * [scRNASeq QC Metrics](#rnaseq-qc-metrics)
@@ -16,6 +7,10 @@ In this task, we applied a [scRNA-Seq pipeline](https://github.com/HumanCellAtla
     * [Insertion Metrics](#insertion-metrics)
     * [Duplciation Metrics](#duplication-metrics)
  
+* [Example dataset](#example-dataset)
+  * [sample details](#sample=-details)
+  * [QC metrics and visualization](#qc-metric-and-visualization)
+
 
 scRNASeq QC Metrics
 ===================
@@ -45,3 +40,13 @@ Duplication Metrics
 These metrics provid level of duplication(post alignment). 
  
  [[images/metrics/dedup_metrics_pic.png]]
+
+Example dataset
+===============
+
+In this task, we applied a [scRNA-Seq pipeline](https://github.com/HumanCellAtlas/skylab/wiki/SmartSeq2-Pipeline-(v0.1)) on a published dataset [GSE47872](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE57872). We selected single cell samples include primary Glioblastoma and Gliomasphere Cell Line cells. The sample counts are listed below:
+
+|             |  25bp | 100bp |
+|------------:|------:|------:|
+| Glioblastoma | 581 | 96 |
+|Gliomasphere Cell Line | 195 | 0|          
