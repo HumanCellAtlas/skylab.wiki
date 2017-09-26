@@ -78,16 +78,17 @@ First we examed metrics between two different celltype
 `PCT_RIBOSOMAL_BASES`
 [[images/metrics/picard_PCT_RIBOSOMAL_BASES_hist_density.png]]
 
-`MEDIAN_CV_COVERAGE`
+`MEDIAN_CV_COVERAGE` density plot. The median coefficient of variation (CV) or stdev/mean for coverage values of the 1000 most highly expressed transcripts. lower values is ideal
 [[images/metrics/picard_MEDIAN_CV_COVERAGE_hist_density.png]]
 
-`MEDIAN_3PRIME_BIAS`
+`MEDIAN_3PRIME_BIAS` and `MEDIAN_5PRIME_BIAS`. Majority samples have low 5' and 3' end bia but there is a long tail extend to high bias region which indicate there are degradation in some of samples.
 [[images/metrics/picard_MEDIAN_3PRIME_BIAS_hist_density.png]]
 
-`MEDIAN_INSERT_SIZE`
+[[images/metrics/picard_MEDIAN_5PRIME_BIAS_hist_density.png]]
+
+`MEDIAN_INSERT_SIZE` and `MEDIAN_ABSOLUTE_DEVIATION` both metrics fall into expected region, 200~400bp 
 [[images/metrics/picard_MEDIAN_INSERT_SIZE_hist_density.png]]
 
-`MEDIAN_ABSOLUTE_DEVIATION`
 [[images/metrics/picard_MEDIAN_ABSOLUTE_DEVIATION_hist_density.png]]
 
 `PERCENT_DUPLICATION`
