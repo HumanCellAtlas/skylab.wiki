@@ -14,7 +14,7 @@ It could be very complicated to estimate the cost of cloud computing. For google
 scRNASeq Pipeline Timing and Cost
 =====
 
-The cost of processing RNA-Seq on cloud computing depends one several factors. One is running time. Second how much resource has been reserved during data processing. Third is machine type. Itcould be tricky to estiamte the cost. For example, to run one RSEM job, we can either request min resouce, such as 1-core with 4Gb RAM machine  or we can request a 4-core and 15Gb machine. The hourly rate of the first type machine is cheaper than the second one but it takes longer time to finish job. 
+The cost of processing RNA-Seq on cloud computing depends one several factors. One is running time. Second how much resource has been reserved during data processing. Third is machine type. It could be tricky to estimate the cost. For example, to run one RSEM job, we can either request min resource, such as 1-core with 4Gb RAM machine  or we can request a 4-core and 15Gb machine. The hourly rate of the first type machine is cheaper than the second one but it takes longer time to finish job. 
 
 Pipeline Runtime
 -----------------
@@ -28,7 +28,7 @@ In this task, we estimated the cost of processing scRNA-Seq data by using google
 Timing and Cost
 -------------
   
-Then we tested this pipeline on a published [scRNA-Seq dataset](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE57872), which includes 864 single cells full length RNA-Seq data. And we summaried the `total hours(in hour)` and `total cost(in dollar)` in the following table. 
+Then we tested this pipeline on a published [scRNA-Seq dataset](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE57872), which includes 864 single cells full length RNA-Seq data. And we summarize the `total hours(in hour)` and `total cost(in dollar)` in the following table. 
 
 | StepName | Program/software | Machine Type  |Total Hours | Total Cost | AVG Hours | AVG Cost |
 |----------|:----------------:|--------------:|-----------:|-----------:|----------:|---------:|
@@ -42,13 +42,13 @@ Then we tested this pipeline on a published [scRNA-Seq dataset](https://www.ncbi
 | FeatureCountsMultiCounts | FeatureCount | n1-standard-2 |144.483 | 14.200 | 0.1672 | 0.0164 |
 | CollectMetricsbySample | python | n1-standard-1 |144.466 | 7.535 | 0.167 | 0.0087 |
 
-**Notice** The `Total Hours` and `Total Cost` truely reflect the total amount of running one task in Goolge computing, which not only includes the actually programming runs but also includes the copying/localizing files into/from google cloud VM. 
+**Notice** The `Total Hours` and `Total Cost` truly reflect the total amount of running one task in Goolge computing, which not only includes the actually programming runs but also includes the copying/localizing files into/from google cloud VM. 
 
 Association with scRNASeq Quality
 ---------------------------------
 
-We also examed the impact fo scRNA-Seq data quality on `total hours` and `total cost`. The two QC measurements we examed are `TOTAL READS` and `PCT_USABLE_BASES`. In general, the first measure would tell us the size of data and second measurement would tell us the overall quality of RNA-Seq experiement. 
-For example,we examed  **Star** timing and cost with `READ_LENGTH`,`TOTAL READS` and `PCT_USABLE_BASES` 
+We also examined the impact fo scRNA-Seq data quality on `total hours` and `total cost`. The two QC measurements we examined are `TOTAL READS` and `PCT_USABLE_BASES`. In general, the first measure would tell us the size of data and second measurement would tell us the overall quality of RNA-Seq experiment. 
+For example,we examined  **Star** timing and cost with `READ_LENGTH`,`TOTAL READS` and `PCT_USABLE_BASES` 
 [[images/costs/total_hours_cost_reads_Star_facet_plot.png]]
 [[images/costs/total_hours_cost_pct_usable_bases_Star_facet_plot.png]]
 
