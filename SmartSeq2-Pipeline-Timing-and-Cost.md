@@ -86,7 +86,7 @@ In general, `PF_BASES`,`PF_ALIGNED_BASES` and `INTRONIC_BASES` tell us the size 
 `INTRONIC_BASES` on **RSEM**
 [[images/costs/total_hours_cost_reads_RsemExpression_INTRONIC_BASES_facet_plot.png]]
 `CODING_BASES` on **RSEM**
-[[images/costs/total_hours_cost_reads_RsemExpression_BASES_facet_plot.png]]
+[[images/costs/total_hours_cost_reads_RsemExpression_CODING_BASES_facet_plot.png]]
 
 
 
