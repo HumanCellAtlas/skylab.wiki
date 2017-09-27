@@ -62,22 +62,29 @@ Next we calculated the correlation between each pipeline module's running time&c
 [[images/costs/QC_Metrics_CollectRnaSeqMetrics_Cost_Hours_correlation.png]]
 
 The timing and cost of **STAR** and **RSEM** have stronger correlation to RNASeq QC metrics compared to the timing and cost of **Picard** and **FeatureCounts**.
-
 Then we examined the impact of metrics `PF_BASES`, `PF_ALIGNED_BASES`,`INTRONIC_BASES`, `PF_MISMATCH_RATE`,`MEAN_READ_LENGTH` on pipeline running time and cost. 
 In general, `PF_BASES`,`PF_ALIGNED_BASES` and `INTRONIC_BASES` tell us the size of sequencing data. More bases means it will take long to do alignment. The metrics of `PF_MISMATCH_RATE` tell us the overall mismatching rate of sequencing data. Higher mismatching rate indicates it is more difficult to align reads to reference. 
 
-Impact on **STAR**
+`PF_BASES` on  **STAR**
 [[images/costs/total_hours_cost_reads_Star_PF_BASES_facet_plot.png]]
+`PF_ALIGNED_BASES` on **STAR**
 [[images/costs/total_hours_cost_reads_Star_PF_ALIGNED_BASES_facet_plot.png]]
+`PF_MISMATCH_RATE` on **STAR**
 [[images/costs/total_hours_cost_reads_Star_PF_MISMATCH_RATE_facet_plot.png]]
+`INTRONIC_BASES` on **STAR**
 [[images/costs/total_hours_cost_reads_Star_INTRONIC_BASES_facet_plot.png]]
+`CODING_BASES` on **STAR**
 [[images/costs/total_hours_cost_reads_Star_CODING_BASES_facet_plot.png]]
 
-And **RSEM**
+`PF_BASES`  **RSEM**
 [[images/costs/total_hours_cost_reads_RsemExpression_PF_BASES_facet_plot.png]]
+`PF_ALIGNED_BASES` on **STAR**
 [[images/costs/total_hours_cost_reads_RsemExpression_PF_ALIGNED_BASES_facet_plot.png]]
+`PF_MISMATCH_RATE` on **STAR**
 [[images/costs/total_hours_cost_reads_RsemExpression_PF_MISMATCH_RATE_facet_plot.png]]
+`INTRONIC_BASES` on **STAR**
 [[images/costs/total_hours_cost_reads_RsemExpression_INTRONIC_BASES_facet_plot.png]]
+`CODING_BASES` on **STAR**
 [[images/costs/total_hours_cost_reads_RsemExpression_BASES_facet_plot.png]]
 
 
