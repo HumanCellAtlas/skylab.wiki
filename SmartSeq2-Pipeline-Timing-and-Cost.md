@@ -51,7 +51,7 @@ Correlation with scRNASeq Quality Metrics
 First we calculated the correlation between overall pipeline running time/cost and  RNASeq QC metrics. The overall pipeline running time and cost show correlation with several QC metrics, such as `PF_BASES`,`INTERGENIC_BASES` and `PF_MISMATCH_RATE`.  
 [[images/costs/QC_Metrics_pipeline_Cost_Hours_correlation.png]]
 
-Next we calculated the correlation between each pipeline module/step's running time and cost with QC metrics
+Next we calculated the correlation between each pipeline module's running time&cost and  QC metrics
 **STAR** running hours and cost
 [[images/costs/QC_Metrics_Star_Cost_Hours_correlation.png]]
 **RSEM**
@@ -64,6 +64,7 @@ Next we calculated the correlation between each pipeline module/step's running t
 The timing and cost of **STAR** and **RSEM** have stronger correlation to RNASeq QC metrics compared to the timing and cost of **Picard** and **FeatureCounts**.
 
 Then we examined the impact of metrics `PF_BASES`, `PF_ALIGNED_BASES`,`INTRONIC_BASES`, `PF_MISMATCH_RATE`,`MEAN_READ_LENGTH` on pipeline running time and cost. 
+In general, `PF_BASES`,`PF_ALIGNED_BASES` and `INTRONIC_BASES` tell us the size of sequencing data and `PF_MISMATCH_RATE` tell us the quality of alignment. 
 
 Impact on **STAR**
 [[images/costs/total_hours_cost_reads_Star_PF_BASES_facet_plot.png]]
@@ -71,12 +72,11 @@ Impact on **STAR**
 [[images/costs/total_hours_cost_reads_Star_PF_MISMATCH_RATE_facet_plot.png]]
 [[images/costs/total_hours_cost_reads_Star_INTRONIC_BASES_facet_plot.png]]
 [[images/costs/total_hours_cost_reads_Star_CODING_BASES_facet_plot.png]]
-[[images/costs/total_hours_cost_reads_Star_PF_MISMATCH_RATE_facet_plot.png]]
 
 And **RSEM**
 [[images/costs/total_hours_cost_reads_RsemExpression_PF_BASES_facet_plot.png]]
 [[images/costs/total_hours_cost_reads_RsemExpression_PF_ALIGNED_BASES_facet_plot.png]]
- [[images/costs/total_hours_cost_reads_RsemExpression_PF_MISMATCH_RATE_facet_plot.png]]
+[[images/costs/total_hours_cost_reads_RsemExpression_PF_MISMATCH_RATE_facet_plot.png]]
 [[images/costs/total_hours_cost_reads_RsemExpression_INTRONIC_BASES_facet_plot.png]]
 [[images/costs/total_hours_cost_reads_RsemExpression_BASES_facet_plot.png]]
 
