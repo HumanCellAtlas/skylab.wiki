@@ -51,8 +51,9 @@ Correlation with scRNASeq Quality Metrics
 First we calculated the correlation between overall pipeline running time/cost and  RNASeq QC metrics. The overall pipeline running time and cost show correlation with several QC metrics, such as `PF_BASES`,`INTERGENIC_BASES` and `PF_MISMATCH_RATE`.  
 [[images/costs/QC_Metrics_pipeline_Cost_Hours_correlation.png]]
 
-Next we calculated the correlation between each pipeline module's running time&cost and  QC metrics
-**STAR** running hours and cost
+Next we calculated the correlation between each pipeline module's running time&cost and  QC metrics.
+
+**STAR**
 [[images/costs/QC_Metrics_Star_Cost_Hours_correlation.png]]
 **RSEM**
 [[images/costs/QC_Metrics_RsemExpression_Cost_Hours_correlation.png]]
