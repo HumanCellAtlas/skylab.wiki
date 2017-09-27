@@ -41,25 +41,44 @@ Then we tested this pipeline on a published [scRNA-Seq dataset](https://www.ncbi
 | FeatureCountsUniqueCounts | FeatureCount | n1-standard-2 |144.266 | 14.179 | 0.167 | 0.0164 |
 | FeatureCountsMultiCounts | FeatureCount | n1-standard-2 |144.483 | 14.200 | 0.1672 | 0.0164 |
 | CollectMetricsbySample | python | n1-standard-1 |144.466 | 7.535 | 0.167 | 0.0087 |
+|**Total**| | | 1454.65 | 260.9 | | |
 
 **Notice** The `Total Hours` and `Total Cost` truly reflect the total amount of running one task in Google computing, which not only includes the actually programming runs but also includes the copying/localizing files into/from google cloud VM. 
 
-Association with scRNASeq Quality
----------------------------------
+Correlation with scRNASeq Quality Metrics
+-----------------------------------------
 
-We also examined the impact fo scRNA-Seq data quality on `total hours` and `total cost`. The two QC measurements we examined are `TOTAL READS` and `PCT_USABLE_BASES`. In general, the first measure would tell us the size of data and second measurement would tell us the overall quality of RNA-Seq experiment. 
-For example, we examined  **Star** timing and cost with `READ_LENGTH`,`TOTAL READS` and `PCT_USABLE_BASES`. 
-[[images/costs/total_hours_cost_reads_Star_facet_plot.png]]
-[[images/costs/total_hours_cost_pct_usable_bases_Star_facet_plot.png]]
+First we calculated the correlation between overall pipeline running time/cost and  RNASeq QC metrics. The overall pipeline running time and cost show correlation with several QC metrics, such as `PF_BASES`,`INTERGENIC_BASES` and `PF_MISMATCH_RATE`.  
+[[images/costs/QC_Metrics_pipeline_Cost_Hours_correlation.png]]
+
+Next we calculated the correlation between each pipeline module/step's running time and cost with QC metrics
+**STAR** running hours and cost
+[[images/costs/QC_Metrics_Star_Cost_Hours_correlation.png]]
+**RSEM**
+[[images/costs/QC_Metrics_RsemExpression_Cost_Hours_correlation.png]]
+**FeatureCounts**
+[[images/costs/QC_Metrics_FeatureCountsUniqueMapping_Cost_Hours_correlation.png]]
+**Picard Collect Metrics**
+[[images/costs/QC_Metrics_CollectRnaSeqMetrics_Cost_Hours_correlation.png]]
+
+The timing and cost of **STAR** and **RSEM** have stronger correlation to RNASeq QC metrics compared to the timing and cost of **Picard** and **FeatureCounts**.
+
+Then we examined the impact of metrics `PF_BASES`, `PF_ALIGNED_BASES`,`INTRONIC_BASES`, `PF_MISMATCH_RATE`,`MEAN_READ_LENGTH` on pipeline running time and cost. 
+
+Impact on **STAR**
+[[images/costs/total_hours_cost_reads_Star_PF_BASES_facet_plot.png]]
+[[images/costs/total_hours_cost_reads_Star_PF_ALIGNED_BASES_facet_plot.png]]
+[[images/costs/total_hours_cost_reads_Star_PF_MISMATCH_RATE_facet_plot.png]]
+[[images/costs/total_hours_cost_reads_Star_INTRONIC_BASES_facet_plot.png]]
+[[images/costs/total_hours_cost_reads_Star_CODING_BASES_facet_plot.png]]
+[[images/costs/total_hours_cost_reads_Star_PF_MISMATCH_RATE_facet_plot.png]]
 
 And **RSEM**
-[[images/costs/total_hours_cost_reads_RsemExpression_facet_plot.png]]
-[[images/costs/total_hours_cost_pct_usable_bases_RsemExpression_facet_plot.png]]
+[[images/costs/total_hours_cost_reads_RsemExpression_PF_BASES_facet_plot.png]]
+[[images/costs/total_hours_cost_reads_RsemExpression_PF_ALIGNED_BASES_facet_plot.png]]
+ [[images/costs/total_hours_cost_reads_RsemExpression_PF_MISMATCH_RATE_facet_plot.png]]
+[[images/costs/total_hours_cost_reads_RsemExpression_INTRONIC_BASES_facet_plot.png]]
+[[images/costs/total_hours_cost_reads_RsemExpression_BASES_facet_plot.png]]
 
-And **FeatureCounts**
-[[images/costs/total_hours_cost_pct_usable_bases_FeatureCountsUniqueMapping_facet_plot.png]]
-[[images/costs/total_hours_cost_reads_FeatureCountsUniqueMapping_facet_plot.png]]
-
-The **Star** and **RSEM** will run longer with larger input sequencing data. **RSEM** and **FeatureCounts** are both quantification methods but **FeaetureCounts** is less impacted by input data size.  `PCT_USABLE_BASES` has less impact on timing and cost compared to `TOTAL_READS`.
 
 
