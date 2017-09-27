@@ -61,35 +61,35 @@ QC Metrics and Visualization
 ----------------------------
 
 We collected all metrics together and generated one [table](datafile/all_samples_metrics.csv "data csv"). We visualized several important metrics shown as below. 
-First we examined metrics between two different celltype 
+First we examined metrics between two different celltype with the same read length 25bp 
 
-`TOTAL_READS` metrics' density plot shown in figure. there are evenly number of reads generated among two celltypes.  
+`TOTAL_READS` metrics' density plot shown in figure. Cancer primary cells yields slightly less total number of reads
 [[images/metrics/picard_TOTAL_READS_hist_density.png]]
 
-`PCT_PF_READS_ALIGNED` density plot. There is no significant difference between celltype but there is unusual peak at lower end, which indicate low alignment rate.
+`PCT_PF_READS_ALIGNED` density plot. Overall, both celltypes yield ~75% alignment rate. There is a unusual peak at 25% alignment rate.
 [[images/metrics/picard_PCT_PF_READS_ALIGNED_hist_density.png]]
 
-`PF_MISMATCH_RATE` density plot. primary cancer cell show an unusual peak at high mismatching rate. 
+`PF_MISMATCH_RATE` density plot. Primary cells `PF_MISMATCH_RATE` have abnormal two peaks. 
 [[images/metrics/picard_PF_MISMATCH_RATE_hist_density.png]]
 
 `PCT_USABLE_BASES` density plot.
 [[images/metrics/picard_PCT_USABLE_BASES_hist_density.png]]
 
-`PCT_RIBOSOMAL_BASES`
+`PCT_RIBOSOMAL_BASES` density plot. Both celltype yield good percentage of ribosomal bases. 
 [[images/metrics/picard_PCT_RIBOSOMAL_BASES_hist_density.png]]
 
 `MEDIAN_CV_COVERAGE` density plot. The median coefficient of variation (CV) or stdev/mean for coverage values of the 1000 most highly expressed transcripts. Low values is ideal
 [[images/metrics/picard_MEDIAN_CV_COVERAGE_hist_density.png]]
 
-`MEDIAN_3PRIME_BIAS` and `MEDIAN_5PRIME_BIAS`. Majority samples have low 5' and 3' end bias but there is a long tail extend to high bias region which indicate there are degradation in some of samples.
+`MEDIAN_3PRIME_BIAS` and `MEDIAN_5PRIME_BIAS` density plots. Both celltypes show low 5' and 3' end bias but there is a long tail extend to high bias region which indicate there are degradation in some of cells.
 [[images/metrics/picard_MEDIAN_3PRIME_BIAS_hist_density.png]]
 
 [[images/metrics/picard_MEDIAN_5PRIME_BIAS_hist_density.png]]
 
-`MEDIAN_INSERT_SIZE` and `MEDIAN_ABSOLUTE_DEVIATION` both metrics fall into expected region, 200~400bp 
+`MEDIAN_INSERT_SIZE` and `MEDIAN_ABSOLUTE_DEVIATION` density plots.  both celltypes fall into expected region, 200~400bp 
 [[images/metrics/picard_MEDIAN_INSERT_SIZE_hist_density.png]]
 
 [[images/metrics/picard_MEDIAN_ABSOLUTE_DEVIATION_hist_density.png]]
 
-`PERCENT_DUPLICATION`
+`PERCENT_DUPLICATION` density plot. Both celltypes show ~10% of duplication rate and a subset of cells show high duplication rate ~75%.
 [[images/metrics/picard_PERCENT_DUPLICATION_hist_density.png]]
