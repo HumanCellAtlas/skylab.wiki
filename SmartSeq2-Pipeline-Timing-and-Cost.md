@@ -5,8 +5,9 @@
 * [scRNASeq Pipeline Time and Cost](#scrnaseq-pipeline-timing-and-cost)
   * [Pipeline Runtime](#pipeline-runtime)
   * [Timing and Cost](#timing-and-cost)
-  * [Association with scRNASeq Quality](#association-with-scrnaseq-quality)
-
+  * [Improvement](#improvement)
+* [Correlation with scRNASeq Quality](#correlation-with-scrnaseq-quality)
+  
 Google Cloud Computing Pricing
 ======
 It could be very complicated to estimate the cost of cloud computing. For google cloud, the billing is on the reserved resource, such as number of cores, size of harddrive and RAM. You will be charged by an hourly rate over the time you use the reserved resource. The pricing also varies between machine type. For example, the hourly rate of using a high specs machine (more nodes and high RAM) is higher than low specs ones. The [pricing page](https://cloud.google.com/compute/pricing#machinetype) lists details. 
@@ -41,13 +42,18 @@ Then we tested this pipeline on a published [scRNA-Seq dataset](https://www.ncbi
 | FeatureCountsUniqueCounts | FeatureCount | n1-standard-2 |144.266 | 14.179 | 0.167 | 0.0164 |
 | FeatureCountsMultiCounts | FeatureCount | n1-standard-2 |144.483 | 14.200 | 0.1672 | 0.0164 |
 | CollectMetricsbySample | python | n1-standard-1 |144.466 | 7.535 | 0.167 | 0.0087 |
-|**Total**| | | 1454.65 | 260.9 | | |
+|**Total**| | | 1454.65 | 260.9 |  | 0.30  |
 
-**Notice** The `Total Hours` and `Total Cost` truly reflect the total amount of running one task in Google computing, which not only includes the actually programming runs but also includes the copying/localizing files into/from google cloud VM. 
+**Notice** The `Total Hours` and `Total Cost` truly reflect the total amount of running one task in Google computing. It includes the image pulling, file localization and program running. 
+
+Improvement
+-----------
+We have tried several ways to improve the timing and cost of this pipeline. For example, STAR alignment takes up to 70% of running time so requesting multiple core to allow STAR running on multiple threads has reduced significant amount overall running time. Another way to improve timing is to use tarball reference index files instead of compressed tarball(tar.gz). Extracting a compressed tarball reference index files could take up a significant amount time. 
 
 Correlation with scRNASeq Quality Metrics
------------------------------------------
-
+=========================================
+In this task, we tried to whether there is correlation between timing/cost of pipeline and RNASeq QC metrics. Furthermore whether we can use RNASeq QC metrics, such as `TOTAL_REASA`, to predict workflow running time.
+ 
 First we calculated the correlation between overall pipeline running time/cost and  RNASeq QC metrics. The overall pipeline running time and cost show correlation with several QC metrics, such as `PF_BASES`,`INTERGENIC_BASES` and `PF_MISMATCH_RATE`.  
 [[images/costs/QC_Metrics_pipeline_Cost_Hours_correlation.png]]
 
@@ -89,4 +95,4 @@ In general, `PF_BASES`,`PF_ALIGNED_BASES` and `INTRONIC_BASES` tell us the size 
 [[images/costs/total_hours_cost_reads_RsemExpression_CODING_BASES_facet_plot.png]]
 
 
-
+- 
