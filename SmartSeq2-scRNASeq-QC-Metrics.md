@@ -103,15 +103,20 @@ Different Read Length Library
 
 Then we compared paired metrics between two different read length libraries but are from the same human subject sample. 
 
-For alignment, we examined `PCT_PF_READS_ALIGNED`, `PF_MISMATCH_RATE` between paired libraries. 
+For alignment, we examined `PCT_PF_READS_ALIGNED`, `PF_MISMATCH_RATE` and `MEDIAN_CV_COVERAGE` between paired libraries. 
 
 [[images/metrics/picard_PCT_PF_READS_ALIGNED_hist_density.png]]
+
 [[images/metrics/picard_PF_MISMATCH_RATE_100bp_vs_25bp_hist_density.png]]
+
 [[images/metrics/picard_MEDIAN_CV_COVERAGE_100bp_vs_25bp_hist_density.png]]
+
 For RNA metrics, we examined `PCT_USABLE_BASES` and `PCT_INTRONIC_BASES`, `PCT_RIBOSOMAL_BASES`
 
 [[images/metrics/picard_PCT_USABLE_BASES_100bp_vs_25bp_hist_density.png]]
+
 [[images/metrics/picard_PCT_INTRONIC_BASES_100bp_vs_25bp_hist_density.png]]
+
 [[images/metrics/picard_PCT_RIBOSOMAL_BASES_100bp_vs_25bp_hist_density.png]]
 
 For Insertion Size metrics, we examined `MEDIAN_INSERT_SIZE`
