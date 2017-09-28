@@ -71,23 +71,31 @@ In general, `PF_BASES`,`PF_ALIGNED_BASES` and `INTRONIC_BASES` tell us the size 
 
 `PF_BASES` on  **STAR**
 [[images/costs/total_hours_cost_reads_Star_PF_BASES_facet_plot.png]]
+
 `PF_ALIGNED_BASES` on **STAR**
 [[images/costs/total_hours_cost_reads_Star_PF_ALIGNED_BASES_facet_plot.png]]
+
 `PF_MISMATCH_RATE` on **STAR**
 [[images/costs/total_hours_cost_reads_Star_PF_MISMATCH_RATE_facet_plot.png]]
+
 `INTRONIC_BASES` on **STAR**
 [[images/costs/total_hours_cost_reads_Star_INTRONIC_BASES_facet_plot.png]]
+
 `CODING_BASES` on **STAR**
 [[images/costs/total_hours_cost_reads_Star_CODING_BASES_facet_plot.png]]
 
 `PF_BASES`  **RSEM**
 [[images/costs/total_hours_cost_reads_RsemExpression_PF_BASES_facet_plot.png]]
+
 `PF_ALIGNED_BASES` on **RSEM**
 [[images/costs/total_hours_cost_reads_RsemExpression_PF_ALIGNED_BASES_facet_plot.png]]
+
 `PF_MISMATCH_RATE` on **RSEM**
 [[images/costs/total_hours_cost_reads_RsemExpression_PF_MISMATCH_RATE_facet_plot.png]]
+
 `INTRONIC_BASES` on **RSEM**
 [[images/costs/total_hours_cost_reads_RsemExpression_INTRONIC_BASES_facet_plot.png]]
+
 `CODING_BASES` on **RSEM**
 [[images/costs/total_hours_cost_reads_RsemExpression_CODING_BASES_facet_plot.png]]
 
