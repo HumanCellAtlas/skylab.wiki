@@ -111,7 +111,7 @@ For alignment, we examined `PCT_PF_READS_ALIGNED`, `PF_MISMATCH_RATE` and `MEDIA
 
 [[images/metrics/picard_MEDIAN_CV_COVERAGE_100bp_vs_25bp_hist_density.png]]
 
-For RNA metrics, we examined `PCT_USABLE_BASES` and `PCT_INTRONIC_BASES`, `PCT_RIBOSOMAL_BASES`. Since paired L100bp and L25bp samples are actually sequenced from the same library, it is not surprised to observe the high consistent rna metrics. 
+For RNA metrics, we examined `PCT_USABLE_BASES` and `PCT_INTRONIC_BASES`, `PCT_RIBOSOMAL_BASES`. Since paired L100bp and L25bp samples are actually sequenced from the same library, it is not surprising to observe the high consistency in  rna metrics. 
 
 [[images/metrics/picard_PCT_USABLE_BASES_100bp_vs_25bp_hist_density.png]]
 
@@ -119,7 +119,7 @@ For RNA metrics, we examined `PCT_USABLE_BASES` and `PCT_INTRONIC_BASES`, `PCT_R
 
 [[images/metrics/picard_PCT_RIBOSOMAL_BASES_100bp_vs_25bp_hist_density.png]]
 
-For Insertion Size metrics, we examined `MEDIAN_INSERT_SIZE`. High consistent between L100bp and L25bp samples.
+For Insertion Size metrics, we examined `MEDIAN_INSERT_SIZE`. This metrics is high consistent between L100bp and L25bp samples.
 
 [[images/metrics/picard_MEDIAN_INSERT_SIZE_100bp_vs_25bp_hist_density.png]]
 
