@@ -13,7 +13,7 @@ Sequencing QC metrics and its visualization can not only provide overall view of
   * [Sample Details](#sample-details)
   * [QC Metrics and Visualization](#qc-metrics-and-visualization)
     * [Same Read Length Library](#same-read-length-library)
-    * [Different Read Length Library](#different-read-length-library)
+    * [Different Read Length Sample](#different-read-length-sample)
 
 scRNASeq QC Metrics
 ===================
@@ -98,12 +98,12 @@ First,We examined metrics between two different celltype with the same read leng
 `PERCENT_DUPLICATION` density plot. Both celltypes show ~10% of duplication rate and a subset of cells show high duplication rate ~75%.
 [[images/metrics/picard_PERCENT_DUPLICATION_hist_density.png]]
 
-Different Read Length Library
+Different Read Length Sample
 ----------------------------
 
-Then we compared paired metrics between two different read length libraries but are from the same human subject sample. 
+Then we examined 96 paired samples, which have two different read length, 25bp and 100bp. Samples in pair were sequenced from the same library. 
 
-For alignment, we examined `PCT_PF_READS_ALIGNED`, `PF_MISMATCH_RATE` and `MEDIAN_CV_COVERAGE` between paired libraries. 
+For alignment, we examined `PCT_PF_READS_ALIGNED`, `PF_MISMATCH_RATE` and `MEDIAN_CV_COVERAGE` between paired samples. L100bp and L25bp have similar `PCT_PF_READS_ALIGNED`. L100bp samples have lower value of CV (which is ideal). L100bp samples have much higher `PF_MISMATCH_RATE` compared to L25bp. 
 
 [[images/metrics/picard_PCT_PF_READS_ALIGNED_hist_density.png]]
 
@@ -111,7 +111,7 @@ For alignment, we examined `PCT_PF_READS_ALIGNED`, `PF_MISMATCH_RATE` and `MEDIA
 
 [[images/metrics/picard_MEDIAN_CV_COVERAGE_100bp_vs_25bp_hist_density.png]]
 
-For RNA metrics, we examined `PCT_USABLE_BASES` and `PCT_INTRONIC_BASES`, `PCT_RIBOSOMAL_BASES`
+For RNA metrics, we examined `PCT_USABLE_BASES` and `PCT_INTRONIC_BASES`, `PCT_RIBOSOMAL_BASES`. Since paired L100bp and L25bp samples are actually sequenced from the same library, it is not surprised to observe the high consistent rna metrics. 
 
 [[images/metrics/picard_PCT_USABLE_BASES_100bp_vs_25bp_hist_density.png]]
 
@@ -119,10 +119,10 @@ For RNA metrics, we examined `PCT_USABLE_BASES` and `PCT_INTRONIC_BASES`, `PCT_R
 
 [[images/metrics/picard_PCT_RIBOSOMAL_BASES_100bp_vs_25bp_hist_density.png]]
 
-For Insertion Size metrics, we examined `MEDIAN_INSERT_SIZE`
+For Insertion Size metrics, we examined `MEDIAN_INSERT_SIZE`. High consistent between L100bp and L25bp samples.
 
 [[images/metrics/picard_MEDIAN_INSERT_SIZE_100bp_vs_25bp_hist_density.png]]
 
-For Duplication metrics, we examined `ERCENT_DUPLICATION`
+For Duplication metrics, we examined `PERCENT_DUPLICATION`. L100bp show lower duplication rate.
 
 [[images/metrics/picard_PERCENT_DUPLICATION_100bp_vs_25bp_hist_density.png]]
