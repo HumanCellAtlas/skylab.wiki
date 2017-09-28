@@ -79,7 +79,7 @@ First,We examined difference in metrics between primary cell and cell line and w
 `PCT_USABLE_BASES` density plot.
 [[images/metrics/picard_PCT_USABLE_BASES_hist_density.png]]
 
-`PCT_RIBOSOMAL_BASES` density plot. Both type of samples yield good percentage of ribosomal bases. 
+`PCT_RIBOSOMAL_BASES` density plot. Both types of samples yield good percentage of ribosomal bases. 
 [[images/metrics/picard_PCT_RIBOSOMAL_BASES_hist_density.png]]
 
 `MEDIAN_CV_COVERAGE` density plot. The median coefficient of variation (CV) or stdev/mean for coverage values of the 1000 most highly expressed transcripts. Low values is ideal. Primary cell samples have wider distribution in `CV` which can also means a wider distribution around mean coverage. 
@@ -101,7 +101,7 @@ First,We examined difference in metrics between primary cell and cell line and w
 Different Read Length Sample
 ----------------------------
 
-Then we examined 96 paired samples and both sample in a pair were sequenced from the same library but yield at different read length, 25bp(L25bp) and 100bp(L100bp). 
+Then we examined 96 paired samples and samples in a pair were sequenced from the same library but yield at different read length, 25bp(L25bp) and 100bp(L100bp). 
 
 For alignment, we examined `PCT_PF_READS_ALIGNED`, `PF_MISMATCH_RATE` and `MEDIAN_CV_COVERAGE` between paired L100bp and L25bp samples. L100bp and L25bp have similar `PCT_PF_READS_ALIGNED`. L100bp samples have lower value of CV (which is ideal). L100bp samples have much higher `PF_MISMATCH_RATE` compared to L25bp. The cause for this difference is unclear, maybe due to the parameters we used to run STAR alignment.  
 
