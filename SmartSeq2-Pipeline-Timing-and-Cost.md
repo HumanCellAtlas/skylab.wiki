@@ -44,8 +44,7 @@ Then we tested this pipeline on a published [scRNA-Seq dataset](https://www.ncbi
 | CollectMetricsbySample | python | n1-standard-1 |144.466 | 7.535 | 0.167 | 0.0087 |
 |**Total**| | | 1454.65 | 260.9 |  | 0.30  |
 
-**Notice** The `Total Hours` and `Total Cost` truly reflect the total amount of running one task in Google computing. It includes the image pulling, file localization and program running. 
-
+**Notice** The `Total Hours` and `Total Cost` truly reflect the total amount of running one task in Google computing. It includes the image pulling, file localization and program running. Here is a [status](https://cromwell.mint-dev.broadinstitute.org/api/workflows/v1/c6125436-33cf-4daa-affd-bdcaab6720e8/timing) of relative time spent on individual tasks of pipeline workflow.  
 Improvement
 -----------
 We have tried several ways to improve the timing and cost of this pipeline. For example, STAR alignment takes up to 70% of running time so requesting multiple core to allow STAR running on multiple threads has reduced significant amount overall running time. Another way to improve timing is to use tarball reference index files instead of compressed tarball(tar.gz). Extracting a compressed tarball reference index files could take up a significant amount time. 
