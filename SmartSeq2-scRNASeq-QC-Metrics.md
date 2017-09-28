@@ -103,7 +103,7 @@ Different Read Length Sample
 
 Then we examined 96 paired samples, which have two different read length, 25bp and 100bp. Samples in pair were sequenced from the same library. 
 
-For alignment, we examined `PCT_PF_READS_ALIGNED`, `PF_MISMATCH_RATE` and `MEDIAN_CV_COVERAGE` between paired samples. L100bp and L25bp have similar `PCT_PF_READS_ALIGNED`. L100bp samples have lower value of CV (which is ideal). L100bp samples have much higher `PF_MISMATCH_RATE` compared to L25bp. 
+For alignment, we examined `PCT_PF_READS_ALIGNED`, `PF_MISMATCH_RATE` and `MEDIAN_CV_COVERAGE` between paired L100bp and L25bp samples. L100bp and L25bp have similar `PCT_PF_READS_ALIGNED`. L100bp samples have lower value of CV (which is ideal). L100bp samples have much higher `PF_MISMATCH_RATE` compared to L25bp. The cause for this difference is unclear, maybe due to the parameters we used to run STAR alignment.  
 
 [[images/metrics/picard_PCT_PF_READS_ALIGNED_hist_density.png]]
 
