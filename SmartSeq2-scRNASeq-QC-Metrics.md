@@ -101,7 +101,7 @@ First,We examined metrics between two different celltype with the same read leng
 Different Read Length Sample
 ----------------------------
 
-Then we examined 96 paired samples, which have two different read length, 25bp and 100bp. Samples in pair were sequenced from the same library. 
+Then we examined 96 paired samples and both sample in a pair were sequenced from the same library but yield at different read length, 25bp(L25bp) and 100bp(L100bp). 
 
 For alignment, we examined `PCT_PF_READS_ALIGNED`, `PF_MISMATCH_RATE` and `MEDIAN_CV_COVERAGE` between paired L100bp and L25bp samples. L100bp and L25bp have similar `PCT_PF_READS_ALIGNED`. L100bp samples have lower value of CV (which is ideal). L100bp samples have much higher `PF_MISMATCH_RATE` compared to L25bp. The cause for this difference is unclear, maybe due to the parameters we used to run STAR alignment.  
 
