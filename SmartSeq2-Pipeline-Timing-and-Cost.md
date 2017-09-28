@@ -1,21 +1,17 @@
 
 ##  Table of Contents
 ------------------
-* [Google Cloud Computing Pricing](#google-cloud-computing-pricing)
 * [scRNASeq Pipeline Time and Cost](#scrnaseq-pipeline-timing-and-cost)
   * [Pipeline Runtime](#pipeline-runtime)
   * [Timing and Cost](#timing-and-cost)
   * [Improvement](#improvement)
 * [Correlation with scRNASeq Quality](#correlation-with-scrnaseq-quality)
   
-Google Cloud Computing Pricing
-======
-It could be very complicated to estimate the cost of cloud computing. For google cloud, the billing is on the reserved resource, such as number of cores, size of harddrive and RAM. You will be charged by an hourly rate over the time you use the reserved resource. The pricing also varies between machine type. For example, the hourly rate of using a high specs machine (more nodes and high RAM) is higher than low specs ones. The [pricing page](https://cloud.google.com/compute/pricing#machinetype) lists details. 
 
 scRNASeq Pipeline Timing and Cost
 =====
 
-The cost of processing RNA-Seq on cloud computing depends one several factors. One is running time. Second is how many resources have been reserved during data processing. Third is machine type. It could be tricky to estimate the cost. For example, to run one RSEM job, we can either request min resource, such as 1-core with 4Gb RAM machine or we can request a 4-core and 15Gb machine. The hourly rate of the first type of machine is cheaper than the second one but it takes longer time to finish job. 
+The cost of processing RNA-Seq on cloud computing depends one several factors. One is running time. Second is how many resources have been reserved during data processing. Third is machine type. It could be tricky to estimate the cost. For example, to run one RSEM job, we can either request min resource, such as 1-core with 4Gb RAM machine or we can request a 4-core and 15Gb machine. The hourly rate of the first type of machine is cheaper than the second one but it takes longer time to finish job. The [pricing page](https://cloud.google.com/compute/pricing#machinetype) lists details.
 
 Pipeline Runtime
 -----------------
