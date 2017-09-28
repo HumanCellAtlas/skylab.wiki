@@ -45,7 +45,7 @@ Then we tested this pipeline on a published [scRNA-Seq dataset](https://www.ncbi
 |**Total**| | | 1454.65 | 260.9 |  | 0.30  |
 
 
-**Notice** The `Total Hours` and `Total Cost` truly reflect the total amount of running one task in Google computing. It includes the image pulling, file localization and program running. Here is a [status](https://cromwell.mint-dev.broadinstitute.org/api/workflows/v1/c6125436-33cf-4daa-affd-bdcaab6720e8/timing) of relative time spent on individual tasks of pipeline workflow.  
+**Notice** The `Total Hours` and `Total Cost` truly reflect the total amount of running one task in Google computing. It includes the image pulling, file localization and program running. Here is a [timing per workflow](https://cromwell.mint-dev.broadinstitute.org/api/workflows/v1/c6125436-33cf-4daa-affd-bdcaab6720e8/timing) of relative time spent on individual tasks of pipeline workflow.  
 
 Improvement
 -----------
