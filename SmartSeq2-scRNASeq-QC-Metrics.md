@@ -21,26 +21,26 @@ Tables of metrics can provide an overview of alignment statistics,rna sequencing
 
 Alignment Metrics
 -----------------
-Alignment metrics can be used to provide overall idea of the quality of alignment for your libraries. One of important metrics is  `PCT_PF_ALIGNED` which indicates the percentage of reads mapped to reference genome. Another important metrics is `PF_MISMATCH_RATE`, which can provide overall alignment quality. Example shown below.
+Alignment metrics can be used to provide overall idea of the quality of alignment for your libraries. One of important metrics is  `PCT_PF_ALIGNED` which calculates the percentage of reads mapped to reference genome. Another important metrics is `PF_MISMATCH_RATE`, which can provide overall alignment quality. Example shown below.
 
 [[images/metrics/aln_metrics_pic.png]]
 
 RNA Metrics
 -----------
-RNA metrics provide important summary based on gene annotation. `PCT_USABLEBASES` indicates the percentage of bases mapped to transcriptome(mRNA+UTR regions). This metrics provide overall view of quality of RNA sequencing. High values in `PCT_INTRONIC_BASES`, `PCT_INERGENIC_BASES` and `PCT_RIBOSOMAL_BASES` indicate low quality or degraded RNA. High in `MEDIAN_3PRIME_BIAS` also indicates high chance of degraded RNA. Example shown below.
+RNA metrics provide important summary based on gene annotation. `PCT_USABLEBASES` measures the percentage of bases mapped to transcriptome(mRNA+UTR regions). This metrics provide overall view of quality of RNA sequencing. Higher values in `PCT_INTRONIC_BASES`, `PCT_/INERGENIC_BASES` and `PCT_RIBOSOMAL_BASES` indicate lower quality or degraded in RNA. High in `MEDIAN_3PRIME_BIAS`(>1) also indicates high chance to have degraded RNA. Example shown below.
 
 [[images/metrics/rna_metrics_pic.png]]
 
 Insertion Metrics
 -----------------
-These metrics provide based information on insert sizes for paired-end library. This metrics can be used to ensure that pair-end libraries are constructed as expected. Example shown below.
+This metrics provides basic information on insert sizes for paired-end library. This metrics can be used to ensure that pair-end libraries are constructed as expected. Example shown below.
 
 [[images/metrics/insert_metrics_pic.png]]
 
 Duplication Metrics
 -------------------
 
-These metrics provide level of duplication(post alignment). This is coordinates based method, not raw fastq data based method. Example shown below.
+This metrics provides level of duplication(post alignment). It is coordinates based method, not raw sequencing(fastq) data based method. Example shown below.
  
  [[images/metrics/dedup_metrics_pic.png]]
 
@@ -50,7 +50,7 @@ Example
 Sample Details
 --------------
 
-In this task, we applied a [scRNA-Seq pipeline](https://github.com/HumanCellAtlas/skylab/wiki/SmartSeq2-Pipeline-(v0.1)) on a published dataset [GSE47872](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE57872). We selected single cell samples include primary Glioblastoma and Gliomasphere Cell Line cells. The sample counts are listed below:
+In this task, we applied a [scRNA-Seq pipeline](https://github.com/HumanCellAtlas/skylab/wiki/SmartSeq2-Pipeline-(v0.1)) on a published dataset [GSE47872](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE57872). We collected metrics of all single cell samples, include primary Glioblastoma cell and Gliomasphere Cell Line cells. Sample counts are listed below:
 
 |             |  25bp | 100bp |
 |------------:|------:|------:|
@@ -65,37 +65,37 @@ We collected all metrics together and generated one [table](datafile/all_samples
 
 Same Read Length Library
 ------------------------
-First,We examined metrics between two different celltype with the same read length 25bp.
+First,We examined difference in metrics between primary cell and cell line and we only used metrics of 25bp length samples.  
 
-`TOTAL_READS` metrics' density plot shown in figure. Cancer primary cells yields slightly less total number of reads
+`TOTAL_READS` metrics' density plot shown in figure. Primary cell samples show slightly narrow distribution of reads counts than cell line samples. 
 [[images/metrics/picard_TOTAL_READS_hist_density.png]]
 
-`PCT_PF_READS_ALIGNED` density plot. Overall, both celltypes yield ~75% alignment rate. There is a unusual peak at 25% alignment rate.
+`PCT_PF_READS_ALIGNED` density plot. Overall, both types of samples yield ~75% alignment rate and both have unusual peaks at 25% alignment rate.
 [[images/metrics/picard_PCT_PF_READS_ALIGNED_hist_density.png]]
 
-`PF_MISMATCH_RATE` density plot. Primary cells `PF_MISMATCH_RATE` have abnormal two peaks. 
+`PF_MISMATCH_RATE` density plot. Primary cell sample's `PF_MISMATCH_RATE` have two peaks, one overlaps with cell line samples and another one locates at the lower end.  
 [[images/metrics/picard_PF_MISMATCH_RATE_hist_density.png]]
 
 `PCT_USABLE_BASES` density plot.
 [[images/metrics/picard_PCT_USABLE_BASES_hist_density.png]]
 
-`PCT_RIBOSOMAL_BASES` density plot. Both celltype yield good percentage of ribosomal bases. 
+`PCT_RIBOSOMAL_BASES` density plot. Both type of samples yield good percentage of ribosomal bases. 
 [[images/metrics/picard_PCT_RIBOSOMAL_BASES_hist_density.png]]
 
-`MEDIAN_CV_COVERAGE` density plot. The median coefficient of variation (CV) or stdev/mean for coverage values of the 1000 most highly expressed transcripts. Low values is ideal
+`MEDIAN_CV_COVERAGE` density plot. The median coefficient of variation (CV) or stdev/mean for coverage values of the 1000 most highly expressed transcripts. Low values is ideal. Primary cell samples have wider distribution in `CV` which can also means a wider distribution around mean coverage. 
 [[images/metrics/picard_MEDIAN_CV_COVERAGE_hist_density.png]]
 
-`MEDIAN_3PRIME_BIAS` and `MEDIAN_5PRIME_BIAS` density plots. Both celltypes show low 5' and 3' end bias but there is a long tail extend to high bias region which indicate there are degradation in some of cells.
+`MEDIAN_3PRIME_BIAS` and `MEDIAN_5PRIME_BIAS` density plots. Both type of samples show low bias at  5' and 3' end but there is a long tail extended to high bias region which indicates there is chance of  degradation in some of cells.
 [[images/metrics/picard_MEDIAN_3PRIME_BIAS_hist_density.png]]
 
 [[images/metrics/picard_MEDIAN_5PRIME_BIAS_hist_density.png]]
 
-`MEDIAN_INSERT_SIZE` and `MEDIAN_ABSOLUTE_DEVIATION` density plots.  both celltypes fall into expected region, 200~400bp 
+`MEDIAN_INSERT_SIZE` and `MEDIAN_ABSOLUTE_DEVIATION` density plots.  both types fall into expected region, 200~400bp 
 [[images/metrics/picard_MEDIAN_INSERT_SIZE_hist_density.png]]
 
 [[images/metrics/picard_MEDIAN_ABSOLUTE_DEVIATION_hist_density.png]]
 
-`PERCENT_DUPLICATION` density plot. Both celltypes show ~10% of duplication rate and a subset of cells show high duplication rate ~75%.
+`PERCENT_DUPLICATION` density plot. Both types show on average ~10% of duplication rate and a subset of cells show high duplication rate ~75%.
 [[images/metrics/picard_PERCENT_DUPLICATION_hist_density.png]]
 
 Different Read Length Sample
