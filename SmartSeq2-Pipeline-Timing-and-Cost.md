@@ -11,7 +11,7 @@
 scRNASeq Pipeline Timing and Cost
 =====
 
-The cost of processing RNA-Seq on cloud computing depends one several factors. One is running time. Second is how many resources have been reserved during data processing. Third is machine type. It could be tricky to estimate the cost. For example, to run one RSEM job, we can either request min resource, such as 1-core with 4Gb RAM machine or we can request a 4-core and 15Gb machine. The hourly rate of the first type of machine is cheaper than the second one but it takes longer time to finish job. The [pricing page](https://cloud.google.com/compute/pricing#machinetype) lists details.
+The cost of processing RNA-Seq on cloud computing depends one several factors. One is running time. Second is how many resources have been reserved during data processing. Third is machine type. It could be complicated to estimate the timing and cost. For example, to run one RSEM job, we can either request min resource, such as 1-core with 4Gb RAM machine or we can request a 4-core and 15Gb machine. The hourly rate of the first type of machine is cheaper than the second one but it takes longer time to finish job. The [pricing page](https://cloud.google.com/compute/pricing#machinetype) lists details.
 
 Pipeline Runtime
 -----------------
@@ -92,4 +92,3 @@ In general, `PF_BASES`,`PF_ALIGNED_BASES` and `INTRONIC_BASES` tell us the size 
 [[images/costs/total_hours_cost_reads_RsemExpression_CODING_BASES_facet_plot.png]]
 
 
-- 
