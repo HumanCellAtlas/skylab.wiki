@@ -12,8 +12,8 @@ The 10x pipeline takes approximately 468 cpu hours and costs $244 to run the pbm
 
 The run time was split across several tasks: 
 
-![Pipeline Time Breakdown](https://imgur.com/fX1bU5D)
+[[images/10x/timing.png]]
 
 The cost is highly correlated, as most tasks use similar amounts of disk and memory. 
 
-![Pipeline Cost Breakdown](https://imgur.com/OEo0p9P)
+[[images/10x/cost.png]]
