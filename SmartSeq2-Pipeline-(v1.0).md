@@ -1,7 +1,7 @@
 # User Manual for scRNA-Seq pipeline
 
 ## table of contents
-<ol start="0">
+<ol start="1">
   <li><strong>Part 1 - Introduction to scRNA sequencing Pipeline</strong></li>
   <ol start="i">
     <li>[[Installation|Installation]]</li>
