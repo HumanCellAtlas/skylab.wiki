@@ -4,8 +4,8 @@
 <ol start="1">
   <li><strong>Part 1 - Introduction to scRNA sequencing Pipeline</strong></li>
   <ol start="i">
-		<li> [Environment](#environment)</li>
- 		<li> [Pipeline workflow](#pipeline-workflow) </li>
+		<li>[Environment](#environment)</li>
+ 		<li>[Pipeline workflow](#pipeline-workflow)</li>
 	</ol>
   <li><strong>Part 2 - scRNA-seq Alignment and QCs</strong></li>
   <ol start="i">
