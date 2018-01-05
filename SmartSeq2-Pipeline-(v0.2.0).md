@@ -12,7 +12,6 @@ say something...
 	* [Transcriptome Alignment](#transcriptome-alignment)
 	* [RSEM quantification](#rsem-quantification)
 * [**Enviroment**](#environment)
-	* [Timing and Costs](#timing-and-costs)
 
 ## scRNASeq Pipeline Overview
 
