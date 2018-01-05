@@ -4,32 +4,33 @@ say something...
 * [**scRNASeq Pipeline Overview**](#scrnaseq-pipeline-overview)
 	* [Pipeline Schematics](#pipeline-schematics)
 * [**SmartSeq2 scRNASeq QC**](#smartseq2-scrnaseq-qc)
-  * [Reference Genomes And Indexing](#reference-genomes-and-indexing)
+  * [Reference Genomes And Annotation](#reference-genomes-and-annotation)
+  * [Build Reference Index](#build-reference-index)
   * [Aligner and Alignment](#aligner-and-alignment)
-  * [Post Alignment QC](#post-alignment-qc)
+  * [Picard Post Alignment QC](#picard-post-alignment-qc)
 * [**SmartSeq2 scRNASeq Quantificatin**](#smartseq2-scrnaseq-quantification)
-	* [Transcriptome Alignment](#transcriptme-alignment)
-	* [RSEM quantificatin](#rsem-quantification)
-* [**Outputs of Pipeline**](#outputs-of-pipeline)
-* [**Cloud Computing**](#cloud-computing)
-	* [Docker Images](#docker-images)
+	* [Transcriptome Alignment](#transcriptome-alignment)
+	* [RSEM quantification](#rsem-quantification)
+* [**Enviroment**](#environment)
 	* [Timinga and Costs](#timing-and-costs)
 
 ## scRNASeq Pipeline Overview
 
-The full length scRNASeq pipeline is designed as part of HCA seriers. The full pipeline package is freely available on [Github](https://github.com/HumanCellAtlas/skylab) and can be run on [crowmell](https://github.com/broadinstitute/cromwell) environments.
+The full length scRNASeq pipeline is designed as part of HCA seriers. The full pipeline package is freely available on [Github](https://github.com/HumanCellAtlas/skylab) and can be run in Google Cloud environment executed with a WDL runner called [crowmell](https://github.com/broadinstitute/cromwell).
 The current pipeline is originally designed for sequencing constructed by [SmartSeq2 protocol](https://www.nature.com/articles/nprot.2014.006) and can work with paired-ended, and strand-specific or non-strand specific scRNA-seq.
-### Pipeline Schematic
-View figures
-The pipeline workflow include two modules, **Quality Control module** and **Transcriptome Quantification module**. **Quality Control Module** generates a set of post alignment quality control metrics. The **transcriptome Quantification Module** estimates the transcriptome expression level from aligned bam/sam files. The inputs of pipeline include a paired-end fastq files(fastq.gz) and pre-built reference bundle. Here is an example of input [json](https://github.com/HumanCellAtlas/skylab/blob/master/smartseq2_single_sample/ss2_single_sample_example.json)
+### Pipeline Schematics
+The pipeline include two modules, **Quality Control module** and **Transcriptome Quantification module**. **Quality Control Module** generates a set of post alignment quality control metrics. The **transcriptome Quantification Module** estimates the transcriptome expression level from aligned bam/sam files. The inputs of pipeline include a paired-end fastq files(fastq.gz) and pre-built reference bundle. Here is an example of input [json](https://github.com/HumanCellAtlas/skylab/blob/master/smartseq2_single_sample/ss2_single_sample_example.json)
+
+[[images/pipelines/pipeline_two_tracks.png]]
+
 ## SmartSeq2 scRNASeq QC
 In this section,we will go through the details of each steps in this QC module. The QC workflow wdl file is available at [Github](https://github.com/HumanCellAtlas/skylab/blob/master/smartseq2_single_sample/pipelines/hisat2_QC_pipeline.wdl) 
 
 ### Reference Genomes and Annotation
 We obtain **Genome sequence primary assembly(GRCh38)**  and **Comprehensive gene annotation**  from [Gencode](https://www.gencodegenes.org/releases/current.html). The version of Gencode annotation used in workflow is `v27`.
 
-### Build Reference Indexing
-#### Create HISAT2 Indexing
+### Build Reference Index
+#### Create HISAT2 Index
 HISAT2 can incorporate exons,splice sites and SNP sites  into the index file for alignment. HISAT2 also provide a set of python scripts to build index with Ensembl and RefSeq annotations. We modify this [script](https://github.com/HumanCellAtlas/skylab/blob/master/docker/hisat2/make_grch38_snp_tran_gencode.sh) to incorporate with Gencode annotation. The workflow to build reference index is in this [wdl](https://github.com/HumanCellAtlas/skylab/blob/master/pipelines/accessories/build_hisat2_reference/BuilHISAT2Referencebundle.wdl)
 ```bash
 make_grch38_snp_tran_gencode.sh ${gtf_version} ${dbsnp_version} 
@@ -233,7 +234,12 @@ Details of options specified below:
 **Note** The `-calc-pme` and `--single-cell-prior` has not been thoroughly investigated with single cell data yet so the `pme` estimation should be used with care. 
 The main output of `rsem-calculate-expression` is the `rsem.gene.results` and `rsem.isoform.results` which include `expected_count`,`TPM` and `FPKM`
 
-## Cloud Computing
+## Environment
+Our pipeline has been designed and tested in [Google Cloud](https://cloud.google.com/). The applications and software packages required by this pipeline have been pre-built into docker images and are available at [Quay Docker Registry](https://quay.io/repository/). Here is a list of docker images and application required by this pipeline. 
 
-
+ * [Picard tools](https://quay.io/repository/humancellatlas/secondary-analysis-picard) 
+ * [HISAT2](https://quay.io/repository/humancellatlas/secondary-analysis-hisat2)	
+ * [RSEM docker](https://quay.io/repository/humancellatlas/secondary-analysis-rsem)
+ * [Python3](https://quay.io/repository/humancellatlas/secondary-analysis-python3-scientific)
+ 
 
