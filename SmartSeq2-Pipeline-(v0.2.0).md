@@ -12,7 +12,7 @@ say something...
 	* [Transcriptome Alignment](#transcriptome-alignment)
 	* [RSEM quantification](#rsem-quantification)
 * [**Enviroment**](#environment)
-	* [Timinga and Costs](#timing-and-costs)
+	* [Timing and Costs](#timing-and-costs)
 
 ## scRNASeq Pipeline Overview
 
@@ -22,6 +22,7 @@ The current pipeline is originally designed for sequencing constructed by [Smart
 The pipeline include two modules, **Quality Control module** and **Transcriptome Quantification module**. **Quality Control Module** generates a set of post alignment quality control metrics. The **transcriptome Quantification Module** estimates the transcriptome expression level from aligned bam/sam files. The inputs of pipeline include a paired-end fastq files(fastq.gz) and pre-built reference bundle. Here is an example of input [json](https://github.com/HumanCellAtlas/skylab/blob/master/smartseq2_single_sample/ss2_single_sample_example.json)
 
 [[images/pipelines/pipeline_two_tracks.png]]
+View the full size figure of this pipeline [schematics](https://raw.githubusercontent.com/wiki/HumanCellAtlas/skylab/images/pipelines/pipeline_two_tracks.png)
 
 ## SmartSeq2 scRNASeq QC
 In this section,we will go through the details of each steps in this QC module. The QC workflow wdl file is available at [Github](https://github.com/HumanCellAtlas/skylab/blob/master/smartseq2_single_sample/pipelines/hisat2_QC_pipeline.wdl) 
