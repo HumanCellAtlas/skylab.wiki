@@ -58,9 +58,63 @@ HISAT2 uses a graph-based alignment and has succeeded HISAT and TOPHAT2. The out
 #### HISAT2 alignment
 HISAT2 can perform alignments to the genome and transcriptome. In our pipeline, we use the following command line to execute HISAT2 alignment.
 ```bash
+ hisat2 -t \
+      -x ${ref_name}/${ref_name} \
+      -1 ${fq1} \
+      -2 ${fq2} \
+      --rg-id=${sample_name} --rg SM:${sample_name} --rg LB:${sample_name} \
+      --rg PL:ILLUMINA --rg PU:${sample_name} \
+      --new-summary --summary-file ${output_name}.log \
+      --met-file ${output_name}.hisat2.met.txt --met 5 \
+      --seed 12345 \
+      -k 10 \
+      --secondary \
+      -p 4 -S ${output_name}.sam 
+```
+ detail of options specified below:
 
-``` 
+ * `-p 4` tells HISAT2 to use eight CPUs for bowtie alignments.
+ * `--rna-strandness RF` specifies strandness of RNAseq library. We will specify NONE since Smartseq2 protocol is non-strand specific library.
+ * `--rg-id ${sample_name}` specifies a read group ID that is a unique identifier.
+ * `--rg SM:${sample_name}` specifies a read group sample name. This together with rg-id will allow you to determine which reads came from which sample in the merged bam later on.
+ * `--rg LB:${sample_name}` specifies a read group library name. This together with rg-id will allow you to determine which reads came from which library in the merged bam later on.
+ * `--rg PL:ILLUMINA` specifies a read group sequencing platform.
+ * `--rg PU:$PLATFORM_UNIT`  specifies a read group sequencing platform unit. Typically this consists of FLOWCELL-BARCODE.LANE
+ * `-x ${ref_name}/${ref_name}` The HISAT2 index filename prefix (minus the trailing .X.ht2) built earlier including splice sites and exons.
+ * `-1 ${fq1}` The read 1 FASTQ file, optionally gzip(.gz) or bzip2(.bz2) compressed.
+ * `-2 ${fr2}` The read 2 FASTQ file, optionally gzip(.gz) or bzip2(.bz2) compressed.
+ * `-S ${output_name}.sam` The output SAM format text file of alignments. 
+ * `--seed 12345` To fix a pseudo-random seed number in order to output `deterministic` alignment.
+ * `-k 10` To output up to 10 secondary alignemnts. Default value is `10`
+ * `--secondary` Allow to output secondary alignments. Default `On`
+ * `--new-summary` To output HISAT2 alignment summary into a log file with machine friendly format
+ * `--met-file ${output_name}.hisat2.met.txt --met 5` Write metric file.
+
+**Note** In our pipeline, we treat each input as single library.
+HISAT2 only output alignments to a SAM file. We need to convert SAM to BAM by using Samtools and sort by alignment position.
+```bash
+    samtools sort -@ 4 -O bam -o "${output_name}.bam" "${output_name}.sam" 
+```
+#### HISAT2 Transcriptome Alignments
+#### HISAT2 Alignment Summary
+HISAT2 generates a summary of the alignments printed to the terminal or a log file. The example is shown as following.
+```bash
+HISAT2 summary stats:
+	Total pairs: 708464
+		Aligned concordantly or discordantly 0 time: 143976 (20.32%)
+		Aligned concordantly 1 time: 476798 (67.30%)
+		Aligned concordantly >1 times: 85899 (12.12%)
+		Aligned discordantly 1 time: 1791 (0.25%)
+	Total unpaired reads: 287952
+		Aligned 0 time: 182477 (63.37%)
+		Aligned 1 time: 67717 (23.52%)
+		Aligned >1 times: 37758 (13.11%)
+	Overall alignment rate: 87.12%
+```
+**Note** `Total unpaired reads: 287952` is doubled of `Aligned concordantly or discordantly 0 time: 143976`. In HISAT2, the `concordantly` of paired-end alignment means two reads from a pair must be mapped and within proper distance. All the other cases are counted as `discordantly`
+
 ### Post Alignment QC
+
 ### Transcriptome Quantification
 ### Output of Pipeline
 
