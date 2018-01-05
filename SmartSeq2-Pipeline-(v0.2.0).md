@@ -1,5 +1,5 @@
-# Informatics full length scRNA-Seq Processing Pipeline
-say something...
+# Informatics Full Length scRNA-Seq Processing Pipeline
+
 ## Menu
 * [**scRNASeq Pipeline Overview**](#scrnaseq-pipeline-overview)
 	* [Pipeline Schematics](#pipeline-schematics)
@@ -15,10 +15,10 @@ say something...
 
 ## scRNASeq Pipeline Overview
 
-The full length scRNASeq pipeline is designed as part of HCA seriers. The full pipeline package is freely available on [Github](https://github.com/HumanCellAtlas/skylab) and can be run in Google Cloud environment executed with a WDL runner called [crowmell](https://github.com/broadinstitute/cromwell).
+The full length scRNASeq pipeline is designed as part of [Human Cell Atlas](https://www.humancellatlas.org/) series. The full pipeline package is freely available on [Github](https://github.com/HumanCellAtlas/skylab) and can be run in Google Cloud environment executed with a WDL runner called [crowmell](https://github.com/broadinstitute/cromwell).
 The current pipeline is originally designed for sequencing constructed by [SmartSeq2 protocol](https://www.nature.com/articles/nprot.2014.006) and can work with paired-ended, and strand-specific or non-strand specific scRNA-seq.
 ### Pipeline Schematics
-The pipeline include two modules, **Quality Control module** and **Transcriptome Quantification module**. **Quality Control Module** generates a set of post alignment quality control metrics. The **transcriptome Quantification Module** estimates the transcriptome expression level from aligned bam/sam files. The inputs of pipeline include a paired-end fastq files(fastq.gz) and pre-built reference bundle. Here is an example of input [json](https://github.com/HumanCellAtlas/skylab/blob/master/smartseq2_single_sample/ss2_single_sample_example.json)
+The pipeline include two modules, **Quality Control module** and **Transcriptome Quantification module**. **Quality Control Module** generates a set of post alignment quality control metrics. The **transcriptome Quantification Module** estimates the transcriptome expression level from aligned bam/sam files. The inputs of pipeline include a paired-end fastq files(fastq.gz) and pre-built reference bundle. Here is an example of input [json](https://github.com/HumanCellAtlas/skylab/blob/master/smartseq2_single_sample/ss2_single_sample_example.json). The pipeline running script is [here](https://github.com/HumanCellAtlas/skylab/blob/master/smartseq2_single_sample/ss2_single_sample.wdl)
 
 [[images/pipelines/pipeline_two_tracks.png]]
 View the full size figure of this pipeline [schematics](https://raw.githubusercontent.com/wiki/HumanCellAtlas/skylab/images/pipelines/pipeline_two_tracks.png)
@@ -54,10 +54,10 @@ To build trancriptome index for HISAT2, we can simply run the following command
 ```bash
  hisat2-build -p 8 rsem/rsem_trans_index.idx.fa  output_name
 ```
-The workflow to buid transcriptome index for HISAT2 is available [here](https://github.com/HumanCellAtlas/skylab/blob/master/pipelines/accessories/build_hisat2_reference/BuilHISAT2forRSEM.wdl)
+The workflow to build the transcriptome index for HISAT2 is available [here](https://github.com/HumanCellAtlas/skylab/blob/master/pipelines/accessories/build_hisat2_reference/BuilHISAT2forRSEM.wdl)
 
 ### Aligner and Alignment
-HISAT2 uses a graph-based alignment and has succeeded HISAT,Tophat2 and Bowtie2. The output of HISAT2 alignment workfflow will be a bam file.
+HISAT2 uses a graph-based alignment and has succeeded HISAT,Tophat2 and Bowtie2. The output of HISAT2 alignment workflow will be a bam file.
 
 #### HISAT2 Alignment
 HISAT2 can perform alignments to the genome and transcriptome. In our pipeline, we use the following command line to execute HISAT2 alignment.
@@ -77,7 +77,6 @@ HISAT2 can perform alignments to the genome and transcriptome. In our pipeline, 
 ```
 Details of options specified below:
  * `-p 4` tells HISAT2 to use eight CPUs for bowtie alignments.
- * `--rna-strandness RF` specifies strandness of RNAseq library. We will specify NONE since Smartseq2 protocol is non-strand specific library.
  * `--rg-id ${sample_name}` specifies a read group ID that is a unique identifier.
  * `--rg SM:${sample_name}` specifies a read group sample name. This together with rg-id will allow you to determine which reads came from which sample in the merged bam later on.
  * `--rg LB:${sample_name}` specifies a read group library name. This together with rg-id will allow you to determine which reads came from which library in the merged bam later on.
@@ -133,7 +132,7 @@ Files needed to run Picard.
 Additional files are required for specific metrics.
  *  A reference fasta file.
  *  Ribosomal interval file.
- *  genePred `refFlat` file. 
+ *  genePred's `refFlat` file. 
 
 #### GTF to gene's RefFlat file
 Convert gene annotations from Gencode GTF to refFlat format:
