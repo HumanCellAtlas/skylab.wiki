@@ -3,12 +3,13 @@ say something...
 ## Menu
 * [**scRNASeq Pipeline Overview**](#scrnaseq-pipeline-overview)
 	* [Pipeline Schematics](#pipeline-schematics)
-* [**SmartSeq2 scRNASeq Pipeline**](#SS2_scRNASeq_pipeline)
+* [**SmartSeq2 scRNASeq QC**](#SS2_scRNASeq_QC)
   * [Reference Genomes And Indexing](#reference-genomes-and-indexing)
   * [Aligner and Alignment](#aligner-and-alignment)
   * [Post Alignment QC](#post-alignment-qc)
-  * [Transcriptome Quantification](#transcriptome-quantification)
-	* [Output of Pipline](#output-of-pipeline)
+* [**SmartSeq2 scRNASeq Quantificatin**](#smartseq2-scrnaseq-quantification)
+	* [Transcriptome Alignment](#transcriptme-alignment)
+	* [RSEM quantificatin](#rsem-quantification)
 * [**Cloud Computing**](#cloud-computing)
 	* [Docker Images](#docker-images)
 	* [Timinga and Costs](#timing-and-costs)
@@ -19,8 +20,7 @@ The full length scRNASeq pipeline is designed as part of HCA seriers. The full p
 The current pipeline is originally designed for sequencing constructed by [SmartSeq2 protocol](https://www.nature.com/articles/nprot.2014.006) and can work with paired-ended, and strand-specific or non-strand specific scRNA-seq.
 ### Pipeline Schematic
 View figures
-The pipeline workflow include two modules, **Quality Control module** and **Transcriptome Quantification module**. **Quality Control Module** generates a set of post alignment quality control metrics. The **transcriptome Quantification Module** estimates the transcriptome expression level from aligned bam/sam files. The inputs of pipeline include a paired-end fastq files(fastq.gz) and pre-built reference bundle. 
-
+The pipeline workflow include two modules, **Quality Control module** and **Transcriptome Quantification module**. **Quality Control Module** generates a set of post alignment quality control metrics. The **transcriptome Quantification Module** estimates the transcriptome expression level from aligned bam/sam files. The inputs of pipeline include a paired-end fastq files(fastq.gz) and pre-built reference bundle. Here is an example of input [json](https://github.com/HumanCellAtlas/skylab/blob/master/smartseq2_single_sample/ss2_single_sample_example.json)
 ## SmartSeq2 scRNASeq Pipeline
 In this section,we will go through the details of each steps in pipeline. 
 ### Reference Genomes and Annotation
@@ -53,7 +53,7 @@ To build trancriptome index for HISAT2, we can simply run the following command
 The workflow to buid transcriptome index for HISAT2 is available [here](https://github.com/HumanCellAtlas/skylab/blob/master/pipelines/accessories/build_hisat2_reference/BuilHISAT2forRSEM.wdl)
 
 ### Aligner and Alignment
-HISAT2 uses a graph-based alignment and has succeeded HISAT and TOPHAT2. The output of HISAT2 alignment workfflow will be a bam file.
+HISAT2 uses a graph-based alignment and has succeeded HISAT,Tophat2 and Bowtie2. The output of HISAT2 alignment workfflow will be a bam file.
 
 #### HISAT2 alignment
 HISAT2 can perform alignments to the genome and transcriptome. In our pipeline, we use the following command line to execute HISAT2 alignment.
@@ -93,9 +93,8 @@ HISAT2 can perform alignments to the genome and transcriptome. In our pipeline, 
 **Note** In our pipeline, we treat each input as single library.
 HISAT2 only output alignments to a SAM file. We need to convert SAM to BAM by using Samtools and sort by alignment position.
 ```bash
-    samtools sort -@ 4 -O bam -o "${output_name}.bam" "${output_name}.sam" 
+samtools sort -@ 4 -O bam -o "${output_name}.bam" "${output_name}.sam" 
 ```
-#### HISAT2 Transcriptome Alignments
 #### HISAT2 Alignment Summary
 HISAT2 generates a summary of the alignments printed to the terminal or a log file. The example is shown as following.
 ```bash
