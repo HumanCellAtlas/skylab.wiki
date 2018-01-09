@@ -12,7 +12,7 @@
 	* [Transcriptome Alignment](#transcriptome-alignment)
 	* [RSEM quantification](#rsem-quantification)
 * [**Enviroment**](#environment)
-
+* [**QC Reports**](#qc-reports)
 ## scRNASeq Pipeline Overview
 
 The full length scRNASeq pipeline is designed as part of [Human Cell Atlas](https://www.humancellatlas.org/) series. The full pipeline package is freely available on [Github](https://github.com/HumanCellAtlas/skylab) and can be run in Google Cloud environment executed with a WDL runner called [crowmell](https://github.com/broadinstitute/cromwell).
@@ -241,4 +241,5 @@ Our pipeline has been designed and tested in [Google Cloud](https://cloud.google
  * [RSEM docker](https://quay.io/repository/humancellatlas/secondary-analysis-rsem)
  * [Python3](https://quay.io/repository/humancellatlas/secondary-analysis-python3-scientific)
  
-
+## QC Reports
+Here is QC reports [example](./SmartSeq2-Pipeline-Report.html)
