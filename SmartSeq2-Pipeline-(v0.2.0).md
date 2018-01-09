@@ -1,66 +1,72 @@
-# Informatics Full Length scRNA-Seq Processing Pipeline
+# Full Length scRNA-Seq Processing Pipeline
 
 ## Menu
 * [**scRNASeq Pipeline Overview**](#scrnaseq-pipeline-overview)
 	* [Pipeline Schematics](#pipeline-schematics)
-* [**SmartSeq2 scRNASeq QC**](#smartseq2-scrnaseq-qc)
+* [**SmartSeq2 scRNASeq Quality Control**](#smartseq2-scrnaseq-qc)
   * [Reference Genomes And Annotation](#reference-genomes-and-annotation)
   * [Build Reference Index](#build-reference-index)
   * [Aligner and Alignment](#aligner-and-alignment)
-  * [Picard Post Alignment QC](#picard-post-alignment-qc)
-* [**SmartSeq2 scRNASeq Quantificatin**](#smartseq2-scrnaseq-quantification)
+  * [Picard Post Alignment Quality Control](#picard-post-alignment-qc)
+* [**SmartSeq2 scRNASeq Quantification**](#smartseq2-scrnaseq-quantification)
 	* [Transcriptome Alignment](#transcriptome-alignment)
 	* [RSEM quantification](#rsem-quantification)
 * [**Enviroment**](#environment)
 * [**QC Reports**](#qc-reports)
+
 ## scRNASeq Pipeline Overview
 
-The full length scRNASeq pipeline is designed as part of [Human Cell Atlas](https://www.humancellatlas.org/) series. The full pipeline package is freely available on [Github](https://github.com/HumanCellAtlas/skylab) and can be run in Google Cloud environment executed with a WDL runner called [crowmell](https://github.com/broadinstitute/cromwell).
-The current pipeline is originally designed for sequencing constructed by [SmartSeq2 protocol](https://www.nature.com/articles/nprot.2014.006) and can work with paired-ended, and strand-specific or non-strand specific scRNA-seq.
+The full length [SMART-seq 2](https://www.nature.com/articles/nprot.2014.006) scRNASeq pipeline is designed to process data submitted to the [Human Cell Atlas](https://www.humancellatlas.org/). The pipeline is written in WDL, is freely available on [Github],(https://github.com/HumanCellAtlas/skylab) and can be run by any compliant WDL runner (e.g. [crowmell](https://github.com/broadinstitute/cromwell)).
+The pipeline is designed to process stranded or un-stranded paired-ended scRNA-seq data.
+
 ### Pipeline Schematics
-The pipeline include two modules, **Quality Control module** and **Transcriptome Quantification module**. **Quality Control Module** generates a set of post alignment quality control metrics. The **transcriptome Quantification Module** estimates the transcriptome expression level from aligned bam/sam files. The inputs of pipeline include a paired-end fastq files(fastq.gz) and pre-built reference bundle. Here is an example of input [json](https://github.com/HumanCellAtlas/skylab/blob/master/smartseq2_single_sample/ss2_single_sample_example.json). The pipeline running script is [here](https://github.com/HumanCellAtlas/skylab/blob/master/smartseq2_single_sample/ss2_single_sample.wdl)
+
+The pipeline include two modules, a **Quality Control module** and a **Transcriptome Quantification module**. The **Quality Control Module** generates a set of post alignment quality control metrics. The **Transcriptome Quantification Module** aligns reads to the genome and estimates transcript expression levels. The inputs of pipeline are paired-end fastq files (fastq.gz) and a pre-built reference bundle. (This file)[https://github.com/HumanCellAtlas/skylab/blob/master/smartseq2_single_sample/ss2_single_sample_example.json] shows an example input. The pipeline WDL is found [here](https://github.com/HumanCellAtlas/skylab/blob/master/smartseq2_single_sample/ss2_single_sample.wdl). The below figure summarizes the execution graph of the pipeline. 
 
 [[images/pipelines/pipeline_two_tracks.png]]
 View the full size figure of this pipeline [schematics](https://raw.githubusercontent.com/wiki/HumanCellAtlas/skylab/images/pipelines/pipeline_two_tracks.png)
 
-## SmartSeq2 scRNASeq QC
-In this section,we will go through the details of each steps in this QC module. The QC workflow wdl file is available at [Github](https://github.com/HumanCellAtlas/skylab/blob/master/smartseq2_single_sample/pipelines/hisat2_QC_pipeline.wdl) 
+## SmartSeq2 scRNASeq Quality Control
+In this section, we will describe each step in the Quality Control (QC) module. The QC workflow WDL file is available at [Github](https://github.com/HumanCellAtlas/skylab/blob/master/smartseq2_single_sample/pipelines/hisat2_QC_pipeline.wdl).
 
 ### Reference Genomes and Annotation
-We obtain **Genome sequence primary assembly(GRCh38)**  and **Comprehensive gene annotation**  from [Gencode](https://www.gencodegenes.org/releases/current.html). The version of Gencode annotation used in workflow is `v27`.
+We obtain the **Genome sequence primary assembly(GRCh38)** and the **Comprehensive gene annotation** from [Gencode](https://www.gencodegenes.org/releases/current.html). The version of Gencode annotation used in workflow is `v27`.
 
 ### Build Reference Index
-#### Create HISAT2 Index
-HISAT2 can incorporate exons,splice sites and SNP sites  into the index file for alignment. HISAT2 also provide a set of python scripts to build index with Ensembl and RefSeq annotations. We modify this [script](https://github.com/HumanCellAtlas/skylab/blob/master/docker/hisat2/make_grch38_snp_tran_gencode.sh) to incorporate with Gencode annotation. The workflow to build reference index is in this [wdl](https://github.com/HumanCellAtlas/skylab/blob/master/pipelines/accessories/build_hisat2_reference/BuilHISAT2Referencebundle.wdl)
+
+#### Create the HISAT2 Index
+
+HISAT2 can incorporate exons, splice sites and single nucleotide polymorphism (SNP) locations into the index file for alignment. HISAT2 also provides a set of python scripts to build an index using Ensembl or RefSeq annotations. We modify this [script](https://github.com/HumanCellAtlas/skylab/blob/master/docker/hisat2/make_grch38_snp_tran_gencode.sh) to construct an index with the Gencode annotation. The workflow to build the reference index is [here](https://github.com/HumanCellAtlas/skylab/blob/master/pipelines/accessories/build_hisat2_reference/BuilHISAT2Referencebundle.wdl).
 ```bash
 make_grch38_snp_tran_gencode.sh ${gtf_version} ${dbsnp_version} 
 mkdir ${ref_name}
 cp *.ht2 ${ref_name}
 tar -zcvf "${ref_name}.tar.gz" "${ref_name}"
 ```
-To learn more about how the HISAT2 indexing strategy is distinct from other next gen aligners refer to the [HISAT publication](https://www.ncbi.nlm.nih.gov/pubmed/25751142).
+To learn more about how the HISAT2 indexing strategy is distinct from other next generation aligners refer to the [HISAT publication](https://www.ncbi.nlm.nih.gov/pubmed/25751142).
 
-#### Create RSEM Index
-RSEM provides a program to extracts/pre-processes the reference sequences then build index. The workflow of building RSEM index is available at [Github](https://github.com/HumanCellAtlas/skylab/blob/master/pipelines/accessories/build_rsem_reference/BuildRsemReferenceBundle.wdl)
+#### Create the RSEM Index
+RSEM provides a program to extract and pre-process the reference sequences, then build its index. The workflow to build the RSEM index is available at [Github](https://github.com/HumanCellAtlas/skylab/blob/master/pipelines/accessories/build_rsem_reference/BuildRsemReferenceBundle.wdl).
 ```bash
  mkdir rsem
  rsem-prepare-reference --gtf ${gtf_file} --bowtie ${ref_fasta} rsem/rsem_trans_index
  tar -cvf ${ref_name}.tar rsem/
 ```
-To learn more abort how to RSEM build index refer to the [RSEM website](http://deweylab.biostat.wisc.edu/rsem/rsem-prepare-reference.html#description)
-**Note** A transcriptome refernce fasta file is included in RSEM index bundle. This file will be used to create  HISAT2 transcriptome index.
-#### Create HISAT2 Transcriptome Index
-To build trancriptome index for HISAT2, we can simply run the following command
+To learn more about how to build the RSEM index, refer to the [RSEM website](http://deweylab.biostat.wisc.edu/rsem/rsem-prepare-reference.html#description).
+**Note** A transcriptome reference Fasta file is included in RSEM index bundle. This file will be used to create the HISAT2 transcriptome index.
+
+#### Create the HISAT2 Transcriptome Index
+To build a trancriptome index for HISAT2, we can simply run the following command:
 ```bash
  hisat2-build -p 8 rsem/rsem_trans_index.idx.fa  output_name
 ```
-The workflow to build the transcriptome index for HISAT2 is available [here](https://github.com/HumanCellAtlas/skylab/blob/master/pipelines/accessories/build_hisat2_reference/BuilHISAT2forRSEM.wdl)
+The workflow to build the transcriptome index for HISAT2 is available [here](https://github.com/HumanCellAtlas/skylab/blob/master/pipelines/accessories/build_hisat2_reference/BuilHISAT2forRSEM.wdl).
 
 ### Aligner and Alignment
-HISAT2 uses a graph-based alignment and has succeeded HISAT,Tophat2 and Bowtie2. The output of HISAT2 alignment workflow will be a bam file.
+HISAT2 uses a graph-based alignment and has succeeded HISAT, Tophat2 and Bowtie2. The output of HISAT2 alignment workflow is a bam file.
 
 #### HISAT2 Alignment
-HISAT2 can perform alignments to the genome and transcriptome. In our pipeline, we use the following command line to execute HISAT2 alignment.
+HISAT2 can perform alignments to the genome or transcriptome. In our pipeline, we use the following command line to execute HISAT2 alignment.
 ```bash
  hisat2 -t \
       -x ${ref_name}/${ref_name} \
@@ -93,7 +99,7 @@ Details of options specified below:
  * `--met-file ${output_name}.hisat2.met.txt --met 5` Write metric file.
 
 **Note** In our pipeline, we treat each input as single library.
-HISAT2 only output alignments to a SAM file. We need to convert SAM to BAM by using Samtools and sort by alignment position.
+HISAT2 only outputs alignments to a SAM file. We need to convert SAM to BAM by using Samtools, and we sort by alignment position to reduce stored file size.
 ```bash
 samtools sort -@ 4 -O bam -o "${output_name}.bam" "${output_name}.sam" 
 ```
@@ -127,23 +133,23 @@ Here is a list of QC metrics generated by Picard which are collected in our pipe
  * [CollectSequencingArtifactMetrics](http://broadinstitute.github.io/picard/command-line-overview.html#CollectSequencingArtifactMetrics) 
  * [CollectQualityYieldMetrics](http://broadinstitute.github.io/picard/command-line-overview.html#CollectQualityYieldMetrics) 
 
-Files needed to run Picard.
+Files needed to run Picard:
  *  Aligned or un-aligned bam files.
-Additional files are required for specific metrics.
+Additional files are required for specific metrics:
  *  A reference fasta file.
  *  Ribosomal interval file.
  *  genePred's `refFlat` file. 
 
-#### GTF to gene's RefFlat file
-Convert gene annotations from Gencode GTF to refFlat format:
+#### GTF to RefFlat file
+To convert gene annotations from Gencode GTF to refFlat format, execute the following:
 ```bash
 gtfToGenePred -genePredExt -geneNameAsName2 genes.gtf refFlat.tmp.txt
 paste <(cut -f 12 refFlat.tmp.txt) <(cut -f 1-10 refFlat.tmp.txt) > refFlat.txt
 rm refFlat.tmp.txt
 ```
-gtfToGenePred obtained from http://hgdownload.cse.ucsc.edu/admin/exe/
+gtfToGenePred can be obtained from http://hgdownload.cse.ucsc.edu/admin/exe/
 #### GTF to Ribosomal Interval List
-Convert gene annotation from Gencode GTF to `Interval_list` format:
+To convert gene annotation from Gencode GTF to `Interval_list` format:
 ```bash
 samtools view -H $aligned_bam > $chrom_sizes
 genes='gencode.v27.gtf'
@@ -164,9 +170,9 @@ grep 'gene_type "rRNA"' $genes | \
 >> $rRNA
 ```
 ## SmartSeq2 scRNASeq Quantification
-Use RSEM to generate expression estimates from the SAM/BAM files generated by HISAT2 transcriptome alignment. The **quantification** workflow is available [here](https://github.com/HumanCellAtlas/skylab/blob/master/smartseq2_single_sample/pipelines/hisat2_rsem_pipeline.wdl)
+The pipeline uses RSEM to generate expression estimates from the SAM/BAM files generated by HISAT2 alignment of reads against a transcriptome. The **quantification** workflow is available [here](https://github.com/HumanCellAtlas/skylab/blob/master/smartseq2_single_sample/pipelines/hisat2_rsem_pipeline.wdl).
 ### Transcriptome Alignment
-Perform alignments with HISAT2 to transcriptome.
+Performs alignments with HISAT2 to transcriptome:
 ```bash
 hisat2 -t \
       -x ${ref_name}/${ref_name} \
@@ -190,7 +196,7 @@ hisat2 -t \
       --seed 12345 \
       -p 4 -S ${output_name}.sam 
 ```
-The specific parameters for transcriptome alignments are:
+The specific parameters for the transcriptome alignment are:
 
  * `-x ${ref_name}/${ref_name}` this is transcriptome index files which is built from RSEM extracted `transcript.fa`.
  * `--mp 1,1` reduce mis-matching panel to 1 for all regardless how many of mis-matching there are.
@@ -201,7 +207,7 @@ The specific parameters for transcriptome alignments are:
  * ` --rdg 99999999,99999999` and `--rfg 99999999,99999999` Add gap alignment panel to be infinity.
  * `--no-spliced-alignment` No splicing alignment allowed.
  
-Then apply Samtools to convert from SAM to BAM format. 
+Then Samtools is applied to convert from SAM to BAM format. 
 
 ```bash
     samtools view -bS  "${output_name}.sam" > "${output_name}.bam"
@@ -209,7 +215,7 @@ Then apply Samtools to convert from SAM to BAM format.
 **Note** No sorting required if the bam file is a input of RSEM. 
 
 ### RSEM Quantification
-The quantification of genes and transcripts is done with the [RSEM](https://deweylab.github.io/RSEM/rsem-calculate-expression.html) program. The program `rsem-calculate-expression` in RSEM package is used to estimate gene/isoform expression levels. The output can be `expected_counts`, `TPM` and `FPKM`. The command line to run this program is as following:
+The quantification of genes and transcripts is done with the [RSEM](https://deweylab.github.io/RSEM/rsem-calculate-expression.html) program. The program `rsem-calculate-expression` in the RSEM package is used to estimate gene/isoform expression levels. The output can be `expected_counts`, `TPM` or `FPKM`. The command line to run this program is as follows:
 
 ```bash
 rsem-calculate-expression \
@@ -225,7 +231,7 @@ rsem-calculate-expression \
 ```
 Details of options specified below:
  * `-p 4` multiple thread mode, use 4 core. 
- * `--bam` and `--paired-end` Input is aligned paired-end bam file then no alignment will be done by RSEM.
+ * `--bam` and `--paired-end` Input is aligned paired-end bam file; no alignment will be done by RSEM.
  * `--time` report running time
  * `--sed 555` fix random seed to produce deterministic results.
  * `--calc-pme` and `--single-cell-prior` Beside the MLE estimation, RSEM also produce **prior-mean-estimation** with **single-cell-prior**. 
@@ -242,4 +248,4 @@ Our pipeline has been designed and tested in [Google Cloud](https://cloud.google
  * [Python3](https://quay.io/repository/humancellatlas/secondary-analysis-python3-scientific)
  
 ## QC Reports
-Here is QC reports [example](./SmartSeq2-Pipeline-Report.html)
+Here is a QC report [example](./SmartSeq2-Pipeline-Report.html)
