@@ -151,7 +151,7 @@ gtfToGenePred can be obtained from http://hgdownload.cse.ucsc.edu/admin/exe/
 #### GTF to Ribosomal Interval List
 To convert gene annotation from Gencode GTF to `Interval_list` format:
 ```bash
-chrm_sizes='chrm_sizes.txt'
+chrom_sizes='chrm_sizes.txt'
 samtools view -H $aligned_bam > $chrom_sizes
 genes='gencode.v27.gtf'
 rRNA='rRNA.interval_list'
