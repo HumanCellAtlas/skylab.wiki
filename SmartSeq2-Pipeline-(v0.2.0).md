@@ -29,7 +29,9 @@ View the full size figure of this pipeline [schematics](https://raw.githubuserco
 In this section, we will describe each step in the Quality Control (QC) module. The QC workflow WDL file is available at [Github](https://github.com/HumanCellAtlas/skylab/blob/master/smartseq2_single_sample/pipelines/hisat2_QC_pipeline.wdl).
 
 ### Reference Genomes and Annotation
-We obtain the **Genome sequence primary assembly(GRCh38)** and the **Comprehensive gene annotation** from [Gencode](https://www.gencodegenes.org/releases/current.html). The version of Gencode annotation used in workflow is `v27`.
+We obtain the **Genome sequence primary assembly(GRCh38)** and the **Comprehensive gene annotation** from [Gencode](https://www.gencodegenes.org/releases/current.html). The version of Gencode annotation used in the workflow is `v27`.
+
+The HCA Smart-seq2 pipeline currently supports mouse reference and gene annotation from [Gencode](https://www.gencodegenes.org/releases/current.html). The specific mouse reference is the Genome Reference Consortium Mouse Build 38 Organism name: Mus musculus (C57BL/6J).
 
 ### Build Reference Index
 
