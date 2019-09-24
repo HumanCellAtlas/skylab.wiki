@@ -1,4 +1,6 @@
-## SmartSeq2 scRNA-seq Pipeline(v0.1)
+## The pipeline documentation is now kept up to date and released alongside the pipeline in a readme. Please navigate to the latest Smartseq2 Release in Github and then to [/pipelines/smartseq2_single_sample](https://github.com/HumanCellAtlas/skylab/tree/master/pipelines/smartseq2_single_sample)
+
+# SmartSeq2 scRNA-seq Pipeline(v0.1)
 Welcome to HCA Skylab scRNA-Seq pipeline page. Using this page will navigate you through our first draft of full-transcriptome-length scRNA-Seq pipeline.  
 
 
