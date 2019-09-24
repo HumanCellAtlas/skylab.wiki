@@ -1,3 +1,5 @@
+## The pipeline documentation is now kept up to date and released alongside the pipeline in a readme. Please navigate to the latest Smartseq2 Release in Github and then to [/pipelines/smartseq2_single_sample](https://github.com/HumanCellAtlas/skylab/tree/master/pipelines/smartseq2_single_sample)
+
 # Full Length scRNA-Seq Processing Pipeline
 
 ## Menu
